@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>MIRA | Comparatore Energia Multibrand — Bisp&d</title>
+  <meta name="description" content="MIRA by Bisp&d: Metti a fuoco le tue spese. Consulenza energetica familiare multibrand e comparatore trasparente collegato ai dati ufficiali GME e ARERA."/>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+
+  <!-- Social OpenGraph & Twitter Cards (1200x630) -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="MIRA by Bisp&d — Metti a fuoco le tue spese"/>
+  <meta property="og:description" content="La tua consulenza familiare multibrand con l'AI al tuo fianco. Scopri, confronta e scegli la migliore offerta luce e gas."/>
+  <meta property="og:url" content="https://mira.bisped.net/"/>
+  <meta property="og:image" content="https://mira.bisped.net/media/mira-social-preview.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="MIRA by Bisp&d — Metti a fuoco le tue spese"/>
+  <meta name="twitter:description" content="Consulenza energetica multibrand con indici PUN GME e parametri ARERA sempre aggiornati."/>
+  <meta name="twitter:image" content="https://mira.bisped.net/media/mira-social-preview.jpg"/>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Barlow:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="/css/style.css?v=20261015"/>
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- TOP BAR: Live Sync Badge + Theme Toggle + Store Info -->
+  <header class="top-nav-bar noprint">
+    <div class="sync-badge" id="syncBadgeContainer">
+      <span class="dot"></span>
+      <span id="syncStatus">Connessione server attiva · Ingestion Engine operativo</span>
+    </div>
+
+    <div class="util-controls">
+      <button class="top-nav-link accent" onclick="openListinoModal()" title="Consulta rapidamente il listino delle 35 offerte nel database">
+        📋 Listino CTE
+      </button>
+      <a href="/docs" class="top-nav-link" title="Consulta il manuale per i commessi e la documentazione">
+        📚 Documentazione
+      </a>
+      <a href="/admin" class="top-nav-link" title="Pannello di gestione riservato al responsabile">
+        ⚙️ Area Responsabile
+      </a>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Modalità Chiara</span>
+      </button>
+      <button class="theme-toggle-btn" onclick="openModal('helpModal')">
+        📞 Assistenza
+      </button>
+    </div>
+  </header>
+
+  <!-- MIRA HERO SHOWCASE (Ispirato direttamente al visual BISP&D MIRA) -->
+  <section class="mira-hero noprint">
+    <div class="hero-top">
+      <div>
+        <div class="brand-eyebrow">BISP&amp;D PRESENTA</div>
+        <div class="brand-logo-row">
+          <!-- Vector SVG Stylized MIRA Logo with Camera Viewfinder and Lens -->
+          <svg class="mira-title-svg" viewBox="0 0 340 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Viewfinder Brackets around M -->
+            <path d="M12 18 V8 H22" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M102 18 V8 H92" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12 52 V62 H22" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M102 52 V62 H92" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Stylized M with Eye Aperture -->
+            <path d="M22 60 L40 18 C46 6 68 6 74 18 L92 60 C90 62 82 62 76 50 L64 26 C62 22 52 22 50 26 L38 50 C32 62 24 62 22 60 Z" fill="url(#mira-grad)" />
+            <!-- Eye / Aperture Lens in M -->
+            <circle cx="57" cy="35" r="16" stroke="url(#mira-grad)" stroke-width="4" fill="#041214"/>
+            <circle cx="57" cy="35" r="7" fill="#10b981"/>
+            <circle cx="60" cy="32" r="2.5" fill="#ffffff"/>
+
+            <!-- I -->
+            <rect x="114" y="16" width="12" height="46" rx="3" fill="#ffffff"/>
+            
+            <!-- R -->
+            <path d="M138 16 H168 C178 16 185 22 185 31 C185 39 179 44 170 45 L186 62 H172 L158 46 H150 V62 H138 V16 Z M150 26 V36 H166 C171 36 174 34 174 31 C174 28 171 26 166 26 H150 Z" fill="#ffffff"/>
+
+            <!-- A -->
+            <path d="M208 16 L230 62 H217 L212 51 H193 L188 62 H175 L197 16 H208 Z M203 28 L196 43 H209 L203 28 Z" fill="#ffffff"/>
+
+            <defs>
+              <linearGradient id="mira-grad" x1="12" y1="8" x2="102" y2="62" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34d399"/>
+                <stop offset="0.5" stop-color="#10b981"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="hero-tagline">Metti a fuoco <span>le tue spese.</span></div>
+        <div class="hero-subtags">SCOPRI &bull; CONFRONTA &bull; SCEGLI</div>
+      </div>
+
+      <div class="hero-right-pitch">
+        <div class="hero-pitch-title">
+          LA TUA CONSULENZA FAMILIARE MULTIBRAND<br/>
+          CON L’<span class="ai">AI</span> AL TUO FIANCO.
+        </div>
+        <div class="hero-pitch-desc">
+          Piattaforma intelligente di analisi e tutela energetica sviluppata per il punto vendita Bisp&d di Piombino.
+        </div>
+      </div>
+    </div>
+
+    <!-- ECOSYSTEM CARDS (Grid from official graphic) -->
+    <div class="ecosystem-grid">
+      <!-- Active Card: Energia -->
+      <div class="eco-card active-comparator" onclick="tab('input')">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-energy">⚡</div>
+          <div class="eco-texts">
+            <b>Energia</b>
+            <span>Luce e Gas (Attivo)</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+
+      <!-- Internet -->
+      <div class="eco-card" onclick="openModal('internetModal')">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-internet">📶</div>
+          <div class="eco-texts">
+            <b>Internet</b>
+            <span>Casa e Mobile</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+
+      <!-- Contenuti TV -->
+      <div class="eco-card" onclick="openModal('tvModal')">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-tv">📺</div>
+          <div class="eco-texts">
+            <b>Contenuti TV</b>
+            <span>Sky e Streaming</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+
+      <!-- Mobilità -->
+      <div class="eco-card" onclick="openModal('mobilityModal')">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-car">🚗</div>
+          <div class="eco-texts">
+            <b>Mobilità</b>
+            <span>Telepass & Servizi</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+
+      <!-- Consumi -->
+      <div class="eco-card" onclick="openModal('consumiModal')">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-home">🏠</div>
+          <div class="eco-texts">
+            <b>Consumi</b>
+            <span>Efficienza di casa</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+
+      <!-- Archivio CTE -->
+      <div class="eco-card" onclick="showManager()">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-doc">📄</div>
+          <div class="eco-texts">
+            <b>Archivio</b>
+            <span>CTE e Schede CT</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+
+      <!-- MIRA Challenge -->
+      <div class="eco-card" onclick="openModal('challengeModal')">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-ai">🧠</div>
+          <div class="eco-texts">
+            <b>MIRA Challenge</b>
+            <span>Valuta la tua tariffa</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+
+      <!-- Help desk -->
+      <div class="eco-card" onclick="openModal('helpModal')">
+        <div class="eco-card-left">
+          <div class="eco-icon icon-help">💬</div>
+          <div class="eco-texts">
+            <b>Hai bisogno di aiuto?</b>
+            <span>Parla con Bisp&d</span>
+          </div>
+        </div>
+        <div class="eco-arrow">&rarr;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULENT WARNING NOTICE -->
+  <section aria-label="Messaggio etico per il consulente" class="consultant-notice noprint">
+    <b>🔴 NOTA DEONTOLOGICA PER IL CONSULENTE — DA APPLICARE AL BANCO</b>
+    <div style="font-size: 13px; line-height: 1.45;">
+      Caro Consulente, il tuo compito <u>NON È DIMOSTRARE</u> quanto il cliente avrebbe risparmiato nel passato con prezzi ormai estinti!
+      <strong>OGGI</strong> devi identificare e documentare la soluzione più conveniente per i suoi consumi futuri con condizioni contrattuali certe.
+    </div>
+  </section>
+
+  <!-- NAVIGATION TABS: STREAMLINED COUNTER WORKFLOW -->
+  <nav class="tabs noprint">
+    <button class="active" id="tabInput" onclick="tab('input')">
+      <span class="tab-desktop-label">1 &bull; Dati Cliente &amp; Consumi</span>
+      <span class="tab-mobile-label">1 &bull; Dati</span>
+    </button>
+    <button id="tabResults" onclick="tab('results')">
+      <span class="tab-desktop-label">2 &bull; Risultati &amp; Migliore Offerta</span>
+      <span class="tab-mobile-label">2 &bull; Risultati</span>
+    </button>
+    <button id="tabReports" onclick="tab('reports')">
+      <span class="tab-desktop-label">3 &bull; Stampa Preventivo Cliente (A4)</span>
+      <span class="tab-mobile-label">3 &bull; Stampa A4</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       TAB 1: CONFIGURAZIONE CLIENTE (INPUT VIEW)
+       ======================================================================== -->
+  <div id="inputView">
+
+    <!-- PUN & Tariffe ARERA Indicators Panel -->
+    <section class="pun-metrics-banner">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:18px;">
+          Riferimenti di Mercato
+          <span class="tooltip-trigger" tabindex="0">ℹ️
+            <span class="tooltip-popup">Dati ufficiali regolati da ARERA e prezzi all'ingrosso pubblicati dal Gestore dei Mercati Energetici (GME). Sincronizzati costantemente dal server.</span>
+          </span>
+        </h2>
+        <button class="secondary" style="font-size:12px; padding:6px 12px;" onclick="syncWithServer(true)">🔄 Ricarica Indici Ora</button>
+      </div>
+
+      <div class="metrics-3col">
+        <div>
+          <span style="font-size:13px; color:var(--text-secondary); font-weight:700;">
+            PUN Medio Mensile (€/kWh)
+            <span class="tooltip-trigger" tabindex="0">ℹ️
+              <span class="tooltip-popup">Prezzo Unico Nazionale (PUN Index GME). È il valore di riferimento per tutte le offerte a prezzo variabile in Italia.</span>
+            </span>
+          </span>
+          <div class="metric-val" id="punDisplay">0,207542 €/kWh</div>
+          <span class="note" id="punMeta" style="color:var(--text-muted); font-size:12px;">Settembre 2026 · Dato GME Definitivo</span>
+        </div>
+
+        <div>
+          <span style="font-size:13px; color:var(--text-secondary); font-weight:700;">
+            Quota Potenza Rete ARERA
+            <span class="tooltip-trigger" tabindex="0">ℹ️
+              <span class="tooltip-popup">Tariffa stabilita da ARERA proporzionale ai kW del contatore (es. 23,52 €/kW/anno). Uguale per qualsiasi gestore sul mercato libero.</span>
+            </span>
+          </span>
+          <div class="metric-val" id="powerDisplay">23,52 €/kW/anno</div>
+          <span class="note" style="color:var(--text-muted); font-size:12px;">Componente tariffaria obbligatoria</span>
+        </div>
+
+        <div>
+          <span style="font-size:13px; color:var(--text-secondary); font-weight:700;">Modello Tariffario</span>
+          <div style="margin-top:6px; font-size:13px;">
+            <span class="tag good" style="margin-bottom:4px; display:inline-block;">FISSO</span> Prezzo energia bloccato per la durata della CTE<br/>
+            <span class="tag warning" style="display:inline-block;">VARIABILE</span> Formula PUN &times; Coeff + Spread
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guided Steps Card -->
+    <section class="panel noprint">
+      <h2>Configurazione Guidata al Banco</h2>
+      <p class="note" style="margin-bottom:20px;">
+        Per impostare un confronto accurato bastano <b>Fornitore attuale, Potenza del contatore e Consumo annuo</b>.
+      </p>
+
+      <!-- STEP 1: Fornitore e Potenza -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">1</span>
+          <span>Dati Fornitura e Contatore</span>
+        </div>
+        <div class="fields">
+          <label class="required-entry" id="currentSupplierLabel">
+            Fornitore Attuale del Cliente (Obbligatorio)
+            <span class="tooltip-trigger" tabindex="0">ℹ️
+              <span class="tooltip-popup">Il comparatore esclude automaticamente le offerte del gestore attuale, proponendo solo alternative di cambio gestore realmente attivabili.</span>
+            </span>
+            <select id="fornitoreAttuale" aria-required="true">
+              <option value="">— Seleziona gestore attuale —</option>
+              <option value="FASTWEB">Fastweb</option>
+              <option value="TIM">TIM Energia</option>
+              <option value="WINDTRE">WINDTRE Energia</option>
+              <option value="IREN">IREN</option>
+              <option value="OPTIMA">Optima</option>
+              <option value="ENEL">Enel</option>
+              <option value="ENEGAN">Enegan</option>
+              <option value="ACEA">Acea</option>
+              <option value="DUFERCO">Duferco</option>
+              <option value="PLENITUDE">Plenitude / Eni Plenitude</option>
+              <option value="EDISON">Edison</option>
+              <option value="HERA COMM">Hera Comm</option>
+              <option value="MAGIS">Magis Energia</option>
+              <option value="OCTOPUS">Octopus Energy</option>
+              <option value="A2A">A2A Energia</option>
+              <option value="SORGENIA">Sorgenia</option>
+              <option value="ALTRO">Altro fornitore (non in elenco)</option>
+            </select>
+          </label>
+
+          <label class="required-entry">
+            Potenza Impegnata (kW)
+            <span class="tooltip-trigger" tabindex="0">ℹ️
+              <span class="tooltip-popup">La maggioranza delle utenze residenziali ha 3 kW. La quota potenza ARERA dipende da questa selezione.</span>
+            </span>
+            <select id="potenza">
+              <option value="">— Seleziona kW —</option>
+              <option value="3">3 kW (Standard residenziale)</option>
+              <option value="3.5">3,5 kW</option>
+              <option value="4">4 kW</option>
+              <option value="4.5">4,5 kW</option>
+              <option value="5">5 kW</option>
+              <option value="5.5">5,5 kW</option>
+              <option value="6">6 kW</option>
+              <option value="6.5">6,5 kW</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- STEP 2: Consumi -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">2</span>
+          <span>Consumo di Energia Elettrica</span>
+        </div>
+        <div class="mode" style="margin-bottom:14px;">
+          <label style="display:inline-flex; align-items:center; gap:8px; margin-right:16px;">
+            <input checked name="consumptionMode" onchange="setConsumptionMode()" type="radio" value="annual"/> Ho i consumi di 12 mesi completi
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:8px;">
+            <input name="consumptionMode" onchange="setConsumptionMode()" type="radio" value="period"/> Ho i consumi di un periodo inferiore a 12 mesi
+          </label>
+        </div>
+
+        <div class="fields">
+          <label class="required-entry" id="consumptionLabel">
+            Totale kWh consumati negli ultimi 12 mesi
+            <input id="kwh" min="1" placeholder="Es. 2700" type="number"/>
+          </label>
+          <label>
+            Di cui in Fascia F1 (kWh · facoltativo)
+            <span class="tooltip-trigger" tabindex="0">ℹ️
+              <span class="tooltip-popup">Fascia F1: ore di punta (8:00-19:00 dal lunedì al venerdì). Se lasci vuoto, stimiamo 1/3 in F1 e 2/3 in F23.</span>
+            </span>
+            <input id="f1" min="0" placeholder="Lascia vuoto se non noto" type="number"/>
+          </label>
+        </div>
+
+        <div class="hidden" id="periodFields" style="margin-top:14px;">
+          <div class="date-presets-container">
+            <span class="date-presets-label">📅 Selezione Rapida Periodo (o seleziona dal calendario):</span>
+            <div class="date-presets">
+              <button type="button" class="preset-pill active" id="pillPeriodPrevMonth" onclick="applyPresetPeriod('prevMonth')">⚡ Mese Scorso (1 Mese: 1-30)</button>
+              <button type="button" class="preset-pill" id="pillPeriodPrevBimester" onclick="applyPresetPeriod('prevBimester')">⚡ Ultimo Bimestre (2 Mesi)</button>
+              <button type="button" class="preset-pill" id="pillPeriodPrevQuarter" onclick="applyPresetPeriod('prevQuarter')">⚡ Ultimo Trimestre (3 Mesi)</button>
+              <button type="button" class="preset-pill" id="pillPeriodLast12" onclick="applyPresetPeriod('last12Months')">⚡ Ultimi 12 Mesi</button>
+            </div>
+          </div>
+          <div class="fields">
+            <label>
+              Data Inizio Periodo kWh
+              <div class="date-input-wrap">
+                <input id="periodStart" type="date"/>
+                <button type="button" class="date-picker-icon-btn" onclick="openDatePicker('periodStart')" title="Apri calendario">📅</button>
+              </div>
+            </label>
+            <label>
+              Data Fine Periodo kWh
+              <div class="date-input-wrap">
+                <input id="periodEnd" type="date"/>
+                <button type="button" class="date-picker-icon-btn" onclick="openDatePicker('periodEnd')" title="Apri calendario">📅</button>
+              </div>
+            </label>
+          </div>
+        </div>
+        <p class="note" id="annualizedPreview" style="margin-top:10px; font-weight:600; color:var(--text-secondary);">
+          Inserisci i kWh consumati per calcolare la proiezione annua standardizzata.
+        </p>
+      </div>
+
+      <!-- STEP 3: Spesa Annua Conosciuta o Stima da Bolletta -->
+      <div class="step-card" id="annualSpendStep">
+        <div class="step-header">
+          <span class="step-badge">3</span>
+          <span>Spesa di Partenza: La conosci oppure no?</span>
+        </div>
+        <div class="spend-switch">
+          <button type="button" id="btnSpendKnown" class="secondary" onclick="chooseAnnualSpend(false)">SÌ, LA CONOSCO</button>
+          <button type="button" id="btnSpendUnknown" class="secondary chosen" onclick="chooseAnnualSpend(true)">NO, NON LA CONOSCO</button>
+        </div>
+        <input checked id="noAnnualSpend" onchange="toggleNoAnnualSpend()" type="checkbox" style="display:none" aria-hidden="true"/>
+
+        <div id="annualFields" style="display:none; margin-top:14px;">
+          <label class="required-entry">
+            Spesa Annua Effettiva Luce (€), senza Canone RAI
+            <span class="tooltip-trigger" tabindex="0">ℹ️
+              <span class="tooltip-popup">Totale spesa bollette degli ultimi 12 mesi senza canone TV. Il comparatore aggiungerà 90 € di canone RAI in modo speculare su entrambi i lati del confronto.</span>
+            </span>
+            <input id="spesa" min="1" placeholder="Inserisci spesa annua euro" step="0.01" type="number"/>
+          </label>
+        </div>
+
+        <div class="estimate-banner" id="estimateHelp">
+          <b>🟡 SPESA ANNUA NON NOTA — STIMA AUTOMATICA DA ULTIMA BOLLETTA</b>
+          <p style="font-size:13px; line-height:1.45; margin:6px 0 10px;">
+            Se il cliente non ha le bollette di tutto l'anno, compila i dati bimestrali dell'ultima bolletta (Step 4). Ricostruiremo una spesa annua ipotetica separando la quota fissa presunta.
+          </p>
+          <div style="max-width:320px;">
+            <label style="font-size:12px; color:inherit;">
+              Quota fissa mensile presunta (€/mese IVA inclusa)
+              <input id="stimaFissoMensile" min="0" step="0.01" type="number" value="25"/>
+            </label>
+          </div>
+          <div id="estimatePreview" style="font-weight:800; font-size:16px; margin-top:10px;">
+            Inserisci i dati della bolletta nello Step 4 per calcolare la stima.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Dati Ultima Fattura Bimestrale -->
+      <details class="step-card" id="lastBillStep" open>
+        <summary style="cursor:pointer; font-weight:800; font-size:16px; display:flex; align-items:center; gap:10px;">
+          <span class="step-badge">4</span>
+          <span>Dati Ultima Bolletta (Bimestre recente per stima)</span>
+        </summary>
+        <div style="margin-top:14px;">
+          <div class="date-presets-container">
+            <span class="date-presets-label">📅 Periodo Fattura Rapido (o seleziona dal calendario):</span>
+            <div class="date-presets">
+              <button type="button" class="preset-pill active" id="pillBillPrevBimester" onclick="applyPresetBill('prevBimester')">⚡ Ultimo Bimestre (Standard Fattura)</button>
+              <button type="button" class="preset-pill" id="pillBillPrevMonth" onclick="applyPresetBill('prevMonth')">⚡ Ultimo Mese (Fattura Mensile)</button>
+              <button type="button" class="preset-pill" id="pillBillPrevQuarter" onclick="applyPresetBill('prevQuarter')">⚡ Trimestre Precedente</button>
+            </div>
+          </div>
+          <div class="fields">
+            <label>Consumo della fattura (kWh)<input id="ultimoKwh" min="0" placeholder="Es. 791" type="number"/></label>
+            <label>Importo luce fattura, senza Canone RAI (€)<input id="ultimoEuro" min="0" placeholder="Es. 233,67" step="0.01" type="number"/></label>
+            <label>
+              Dal (Inizio periodo fatturato)
+              <div class="date-input-wrap">
+                <input id="ultimoDal" type="date"/>
+                <button type="button" class="date-picker-icon-btn" onclick="openDatePicker('ultimoDal')" title="Apri calendario">📅</button>
+              </div>
+            </label>
+            <label>
+              Al (Fine periodo fatturato)
+              <div class="date-input-wrap">
+                <input id="ultimoAl" type="date"/>
+                <button type="button" class="date-picker-icon-btn" onclick="openDatePicker('ultimoAl')" title="Apri calendario">📅</button>
+              </div>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- STEP 5: Esecuzione Confronto -->
+      <div style="margin-top:24px;">
+        <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px; font-size:13px;">
+          <label style="display:inline-flex; align-items:center; gap:8px;">
+            <input id="scadute" type="checkbox"/> Mostra anche offerte scadute
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:8px;">
+            <input id="condizionate" type="checkbox"/> Verifica requisiti promozioni condizionate (es. convergenza mobile/fibra)
+          </label>
+        </div>
+        <button class="action-primary" id="discover" onclick="handleDiscoverClick()">
+          <span id="discoverBtnText">Scopri Risultato e Migliori Offerte &rarr;</span>
+        </button>
+        <div aria-live="polite" class="err" id="inputError" style="margin-top:12px; font-size:14px; font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- Parametri Tecnici ARERA (Dettaglio Fisarmonica) -->
+    <section class="panel noprint">
+      <details>
+        <summary style="cursor:pointer; font-weight:700; color:var(--text-secondary);">
+          ⚙️ Parametri tecnici ARERA e di sistema (Aggiornati automaticamente)
+        </summary>
+        <div class="fields" style="margin-top:16px;">
+          <label>Mese di Riferimento<input id="riferimento" type="text" value="Settembre 2026 · Ufficiale GME"/></label>
+          <label>PUN €/kWh<input id="pun" step="0.000001" type="number" value="0.207542"/></label>
+          <label>CDISPD €/kWh<input id="disp" step="0.000001" type="number" value="0.015068"/></label>
+          <label>Rete Variabile €/kWh<input id="rete" step="0.00001" type="number" value="0.01473"/></label>
+          <label>Rete Fissa €/anno<input id="retef" step="0.01" type="number" value="23.04"/></label>
+          <label>Quota Potenza €/kW/anno<input id="retep" step="0.0001" type="number" value="23.52"/></label>
+          <label>ASOS €/kWh<input id="asos" step="0.000001" type="number" value="0.031515"/></label>
+          <label>ARIM €/kWh<input id="arim" step="0.000001" type="number" value="0.001638"/></label>
+          <label>Oneri Non Residente €/anno<input id="onerif" step="0.0001" type="number" value="95.0916"/></label>
+          <label>Canone RAI €/anno<input id="rai" min="0" step="1" type="number" value="90"/></label>
+          <label>Accisa €/kWh<input id="accisa" step="0.0001" type="number" value="0.0227"/></label>
+          <label>Esenti Accisa (kWh)<input id="esenti" type="number" value="0"/></label>
+          <label>Aliquota IVA %<input id="iva" type="number" value="10"/></label>
+          <label>Altre voci extra (€)<input id="altre" min="0" step="0.01" type="number" value="0"/></label>
+          <input checked id="residente" type="checkbox" style="display:none;"/>
+        </div>
+      </details>
+    </section>
+
+  </div>
+
+  <!-- ========================================================================
+       TAB 2: RISULTATI E ALTERNATIVE
+       ======================================================================== -->
+  <div class="hidden" id="resultsView">
+    <section class="panel">
+      <h2>Analisi di Sensibilità Fisso vs Variabile (Prossimi 6 mesi)</h2>
+      <div class="forecast" id="forecast"></div>
+      <p class="note">Simulazione algoritmica basata su oscillazioni &plusmn;15% del PUN attuale per proteggere il cliente dai rincari.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Migliore Soluzione Consigliata (1ª Scelta)</h2>
+      <div id="first"></div>
+      <div class="toolbar noprint" style="margin-top:16px;">
+        <button class="action-primary" style="width:auto; padding:12px 24px;" onclick="tab('reports')">Vai ai Report di Stampa (Prime 3) &rarr;</button>
+        <button class="secondary" onclick="tab('input')">Modifica Parametri Cliente</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Graduatoria Completa delle Offerte nel Database</h2>
+      <p class="note">Tutte le CTE catalogate ordinate per convenienza economica decrescente.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Esito</th>
+              <th>Gestore & Offerta</th>
+              <th>Spesa Annua Stimata</th>
+              <th>Risparmio €</th>
+              <th>Risparmio %</th>
+              <th>Sconti / Condizioni</th>
+              <th>Note CTE</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       TAB 3: REPORT CLIENTE (STAMPA / PDF)
+       ======================================================================== -->
+  <div class="hidden" id="reportsView">
+    <section class="panel" id="reportPanel">
+      <h2>Schede di Proposta per il Cliente</h2>
+      <p class="note noprint">Premi «Stampa questo report / Salva PDF» sulla proposta che desideri rilasciare al cliente.</p>
+      <div class="reports" id="reports"></div>
+    </section>
+  </div>
+
+  <!-- Quick Consultation Banner for Clerk -->
+  <section class="panel noprint" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-top:28px; background:linear-gradient(135deg, rgba(8,29,32,0.95) 0%, rgba(12,39,42,0.95) 100%);">
+    <div>
+      <b style="font-size:16px; color:var(--text-primary);">Serve consultare una CTE specifica o verificare un prezzo?</b>
+      <p style="font-size:13px; color:var(--text-secondary); margin-top:4px;">
+        Puoi sfogliare tutte le 35 offerte caricate a sistema senza uscire da questa schermata di calcolo.
+      </p>
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="top-nav-link accent" onclick="openListinoModal()">
+        📋 Apri Listino Offerte (35 CTE)
+      </button>
+      <a href="/docs" class="top-nav-link">
+        📚 Manuale Commesso
+      </a>
+      <a href="/admin" class="top-nav-link">
+        ⚙️ Gestione CTE &amp; Parametri
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CORPORATE ENTERPRISE FOOTER & LEGAL SECTION (Extracted from bisped.net)
+       ======================================================================== -->
+  <footer class="site-footer noprint">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <b>bisp&amp;d s.r.l. &bull; Sede di Piombino</b>
+        <p>Piazza della Costituzione, 68 &bull; 57025 Piombino (LI), Italia</p>
+        <p>Consulenza multibrand: Informatica, Smartphone, Connettività Internet &amp; Soluzioni Energetiche per Famiglie e Aziende.</p>
+        <p style="margin-top:8px;">
+          <b>Tel:</b> +39 0565 31136 &nbsp;|&nbsp; <b>Email:</b> <a href="mailto:negozio@bisped.net" style="color:var(--mira-emerald)">negozio@bisped.net</a> &nbsp;|&nbsp; <b>PEC:</b> bisped@pec.it
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <b>Servizi MIRA</b>
+        <a href="javascript:void(0)" onclick="tab('input')">Comparatore Luce al Banco</a>
+        <a href="/docs">📚 Documentazione &amp; Guide</a>
+        <a href="/admin">⚙️ Area Responsabile</a>
+        <a href="javascript:void(0)" onclick="openListinoModal()">📋 Listino Completo CTE</a>
+        <a href="javascript:void(0)" onclick="openModal('internetModal')">Internet &amp; Connettività</a>
+        <a href="javascript:void(0)" onclick="openModal('tvModal')">Sky &amp; Contenuti TV</a>
+        <a href="javascript:void(0)" onclick="openModal('mobilityModal')">Telepass &amp; Mobilità</a>
+      </div>
+
+      <div class="footer-links">
+        <b>Informazioni Legali</b>
+        <a href="javascript:void(0)" onclick="openModal('privacyModal')">Privacy Policy (GDPR)</a>
+        <a href="javascript:void(0)" onclick="openModal('cookieModal')">Cookie Policy</a>
+        <a href="javascript:void(0)" onclick="openModal('termsModal')">Trasparenza Tariffaria</a>
+        <a href="javascript:void(0)" onclick="openModal('helpModal')">Assistenza & Contatti</a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <div>
+        &copy; 2026 bisp&amp;d s.r.l. &bull; P.IVA / C.F.: <b>IT0156025048</b> &bull; R.E.A. Livorno: <b>LI-138175</b> &bull; Capitale Sociale I.V.
+      </div>
+      <div>
+        MIRA v4.12 Enterprise &bull; Hostato e Protetto via Cloudflare Tunnel ad Alta Resilienza
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- ==========================================================================
+     MODALS: Privacy, Cookies, Servizi, Supporto
+     ========================================================================== -->
+
+<!-- Modal Privacy Policy -->
+<div class="modal-overlay" id="privacyModal" onclick="closeModalOnBackdrop(event, 'privacyModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Informativa sulla Privacy (GDPR UE 2016/679)</h2>
+      <button class="modal-close" onclick="closeModal('privacyModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p><b>1. Titolare del Trattamento</b><br/>bisp&d s.r.l., con sede legale in Piazza della Costituzione 68, 57025 Piombino (LI), P.IVA IT0156025048, PEC: bisped@pec.it, email: negozio@bisped.net.</p>
+      <p style="margin-top:10px;"><b>2. Finalità e Base Giuridica</b><br/>I dati inseriti nel comparatore MIRA (consumi in kWh, fornitore attuale, potenza) sono utilizzati esclusivamente per l'elaborazione del preventivo energetico e della stima di spesa su richiesta dell'interessato (art. 6.1.b GDPR). I dati dei calcoli restano confinati nell'ambiente del punto vendita o sul dispositivo locale.</p>
+      <p style="margin-top:10px;"><b>3. Conservazione e Sicurezza</b><br/>Non viene effettuata alcuna cessione di dati a terzi a scopo pubblicitario. Le comunicazioni verso il server sono protette con crittografia TLS 1.3 tramite Cloudflare Tunnel.</p>
+      <p style="margin-top:10px;"><b>4. Diritti dell'Interessato</b><br/>In qualunque momento è possibile esercitare i diritti di accesso, rettifica o cancellazione previsti dagli artt. 15-22 del GDPR scrivendo a bisped@pec.it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cookie Policy -->
+<div class="modal-overlay" id="cookieModal" onclick="closeModalOnBackdrop(event, 'cookieModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Informativa sui Cookie</h2>
+      <button class="modal-close" onclick="closeModal('cookieModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p>Questa applicazione web utilizza esclusivamente <b>cookie tecnici e di sessione</b> necessari al corretto funzionamento dell'interfaccia (memorizzazione della scelta del tema Dark/Light e preferenze del comparatore nel browser locale).</p>
+      <p style="margin-top:10px;">Non vengono impiegati cookie di profilazione di terze parti né strumenti di tracciamento invasivi senza il consenso dell'utente.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Trasparenza Tariffaria -->
+<div class="modal-overlay" id="termsModal" onclick="closeModalOnBackdrop(event, 'termsModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Trasparenza Tariffaria & Metodologia MIRA</h2>
+      <button class="modal-close" onclick="closeModal('termsModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p>I calcoli e le simulazioni prodotte dalla piattaforma MIRA sono basati sulle Condizioni Tecnico Economiche (CTE) depositate dai singoli fornitori e sui parametri di rete, oneri e dispacciamento stabiliti dalle delibere periodiche di <b>ARERA</b> e dai dati del <b>GME</b>.</p>
+      <p style="margin-top:10px;">Le simulazioni non costituiscono preventivo contrattuale vincolante: le tariffe effettive sono subordinate alla formale accettazione della proposta contrattuale da parte dell'operatore prescelto.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Servizio Internet -->
+<div class="modal-overlay" id="internetModal" onclick="closeModalOnBackdrop(event, 'internetModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>MIRA Connettività & Fibra</h2>
+      <button class="modal-close" onclick="closeModal('internetModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p>Presso il punto vendita Bisp&d di Piombino verifichiamo la copertura reale per la tua abitazione o azienda (FTTH, FTTC, FWA 5G) con tutti i principali operatori (Fastweb, TIM, WindTre, Vodafone, Eolo).</p>
+      <p style="margin-top:10px;">Richiedi una consulenza di persona o contattaci telefonicamente allo <b>0565 31136</b>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Servizio TV -->
+<div class="modal-overlay" id="tvModal" onclick="closeModalOnBackdrop(event, 'tvModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>MIRA Contenuti TV & Streaming</h2>
+      <button class="modal-close" onclick="closeModal('tvModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p>Attivazioni e offerte speciali Sky Glass, Sky Stream, DAZN e pacchetti streaming per sport, cinema e intrattenimento.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Servizio Mobilità -->
+<div class="modal-overlay" id="mobilityModal" onclick="closeModalOnBackdrop(event, 'mobilityModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>MIRA Mobilità & Telepass</h2>
+      <button class="modal-close" onclick="closeModal('mobilityModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p>Bisp&d è centro autorizzato Telepass: ritiro immediato del dispositivo, assistenza e attivazione promozioni pedaggio e parcheggi.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Consumi Casa -->
+<div class="modal-overlay" id="consumiModal" onclick="closeModalOnBackdrop(event, 'consumiModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>MIRA Efficienza & Consumi di Casa</h2>
+      <button class="modal-close" onclick="closeModal('consumiModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p>Analisi delle curve di carico elettrico, diagnosi di consumo per pompe di calore, condizionatori, piani a induzione e monitoraggio domotico.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Challenge -->
+<div class="modal-overlay" id="challengeModal" onclick="closeModalOnBackdrop(event, 'challengeModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>MIRA Challenge &bull; Test di Consapevolezza</h2>
+      <button class="modal-close" onclick="closeModal('challengeModal')">&times;</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+      <p>Sai quanto paghi la commercializzazione (PCV)? E qual è la differenza tra PUN Index e prezzo fisso?</p>
+      <p style="margin-top:10px;">Portaci la tua ultima bolletta a Piombino: l'AI di MIRA ti mostrerà le voci nascoste e i costi non necessari in 3 minuti.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Supporto & Contatti -->
+<div class="modal-overlay" id="helpModal" onclick="closeModalOnBackdrop(event, 'helpModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Assistenza Bisp&d Piombino</h2>
+      <button class="modal-close" onclick="closeModal('helpModal')">&times;</button>
+    </div>
+    <div style="font-size:14px; line-height:1.6; color:var(--text-secondary);">
+      <p><b>Punto Vendita & Laboratorio:</b><br/>Piazza della Costituzione 68, 57025 Piombino (LI)</p>
+      <p style="margin-top:8px;"><b>Telefono Banco:</b> <a href="tel:+39056531136" style="color:var(--mira-emerald)">+39 0565 31136</a></p>
+      <p><b>Email Diretta:</b> <a href="mailto:negozio@bisped.net" style="color:var(--mira-emerald)">negozio@bisped.net</a></p>
+      <p><b>Orari di Apertura:</b> Lunedì - Venerdì: 9:00 - 13:00 / 16:00 - 19:30 | Sabato: 9:00 - 13:00</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Consulta Rapida Listino CTE (35 Offerte) -->
+<div class="modal-overlay" id="listinoModal" onclick="closeModalOnBackdrop(event, 'listinoModal')">
+  <div class="modal-content" style="max-width:960px;">
+    <div class="modal-header">
+      <div>
+        <h2 style="font-size:22px; color:var(--text-primary); margin:0;">Listino Ufficiale Offerte CTE (<span id="modalListinoCount">0</span>)</h2>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Database centralizzato Bisp&amp;d &bull; Consultazione rapida per il commesso</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('listinoModal')">&times;</button>
+    </div>
+
+    <div style="display:flex; gap:12px; margin:16px 0; flex-wrap:wrap;">
+      <input type="text" id="modalSearch" placeholder="🔍 Cerca fornitore o nome offerta..." oninput="filterModalListino()" style="flex:1; min-width:200px; padding:10px 14px;"/>
+      <select id="modalType" onchange="filterModalListino()" style="width:180px;">
+        <option value="">Tutti i Tipi</option>
+        <option value="FISSO">Prezzo Fisso</option>
+        <option value="VARIABILE">Variabile (PUN)</option>
+        <option value="BIORARIA">Bioraria</option>
+        <option value="FLAT">Flat Mensile</option>
+      </select>
+    </div>
+
+    <div class="scroll" style="max-height:50vh;">
+      <table>
+        <thead>
+          <tr>
+            <th>Fornitore &amp; Offerta</th>
+            <th>Tipo</th>
+            <th>Prezzo / Canone</th>
+            <th>PCV (€/anno)</th>
+            <th>Note &amp; Sconti</th>
+            <th>Stato</th>
+          </tr>
+        </thead>
+        <tbody id="modalListinoRows">
+          <tr><td colspan="6" style="text-align:center; padding:20px;">Caricamento offerte...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:13px; color:var(--text-secondary); flex-wrap:wrap; gap:10px;">
+      <span>Per aggiungere nuove offerte o gestire parametri, accedi all'<a href="/admin" style="color:var(--mira-emerald); font-weight:700;">Area Responsabile &rarr;</a></span>
+      <button class="secondary" onclick="closeModal('listinoModal')">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Discreto Banner Consenso Cookie (GDPR) -->
+<div class="cookie-banner" id="cookieBanner" style="display:none;">
+  <div style="font-size:13px; line-height:1.5; color:var(--text-primary);">
+    <b>Informativa Cookie Bisp&d:</b> Utilizziamo cookie tecnici per salvare le tue preferenze grafiche (Dark/Light mode) e garantire la sicurezza delle sessioni di calcolo.
+  </div>
+  <div class="cookie-actions">
+    <button class="action-primary" style="padding:8px 16px; font-size:13px;" onclick="acceptCookies()">Accetta & Continua</button>
+    <button class="secondary" style="padding:8px 16px; font-size:13px;" onclick="openModal('cookieModal')">Dettagli</button>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     CORE JAVASCRIPT ENGINE (CALCOLO, GESTIONE & SINCRONIZZAZIONE)
+     ========================================================================== -->
+<script>
+// ============================================================================
+// BISP&D MIRA ENGINE — DATABASE BASE VERIFICATO E MOTORE DI CALCOLO RESILIENTE
+// ============================================================================
+
+const BASE_OFFERS = [
+  {"operatore":"FASTWEB","nome":"Fix per Te","tipo":"FISSO","prezzo":0.119,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":144,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Prezzo fisso bloccato 12 mesi; perdite incluse; CDISPD separato; PCV 144 €/anno; offerta top di gamma per il banco.","flat":null},
+  {"operatore":"MAGIS","nome":"MIA LUCE FIX SMART","tipo":"FISSO","prezzo":0.1589,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":120,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"CTE 000592ESFML01XXDBX1026XMIAFIXSMA; prezzo fisso 24 mesi; perdite incluse; CDISPD e oneri separati; PCV 120 €/anno.","flat":null},
+  {"operatore":"OCTOPUS","nome":"Fissa 12M","tipo":"FISSO","prezzo":0.159,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":108,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Prezzo fisso 12 mesi; commercializzazione competitiva 108 €/anno; energia 100% rinnovabile.","flat":null},
+  {"operatore":"PLENITUDE","nome":"Fixa Time Luce","tipo":"FISSO","prezzo":0.165,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":144,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Prezzo energia fisso bloccato 12 mesi; perdite incluse; sconto 5% con domiciliazione bancaria RID.","flat":null},
+  {"operatore":"ENEL","nome":"Flash Super Luce","tipo":"FISSO","prezzo":0.16779,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":144,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","codice":"ENEL_FLASH_SUPER_LUCE_26WR13B","note":"Prezzo base 0,16779 €/kWh, perdite incluse; quota fissa 144 €/anno; CDISPD separato. Sconto 0,1594 €/kWh con addebito RID primi 24 mesi.","flat":null},
+  {"operatore":"A2A","nome":"Smart Casa Luce","tipo":"FISSO","prezzo":0.168,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":126,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Prezzo fisso 12 mesi monorario; PCV 126 €/anno; gestione digitale bolletta.","flat":null},
+  {"operatore":"HERA COMM","nome":"Più Controllo Flat","tipo":"FISSO","prezzo":0.169,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":130,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Prezzo fisso con pacchetto assicurativo assistenza guasti casa incluso nel canone.","flat":null},
+  {"operatore":"EDISON","nome":"Fix Luce Casa","tipo":"FISSO","prezzo":0.172,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":132,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Prezzo fisso 12 mesi monorario; servizio Edison Risolve incluso; PCV 132 €/anno.","flat":null},
+  {"operatore":"MAGIS","nome":"MIA LUCE FIX PRO","tipo":"FISSO","prezzo":0.1749,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":120,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"CTE 000592ESFML01XXDMX1026XMIAFIXPRO; prezzo fisso 24 mesi; perdite incluse; PCV 120 €/anno.","flat":null},
+  {"operatore":"TIM","nome":"Energia Fisso Special","tipo":"FISSO","prezzo":0.196,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":140,"bonus":41,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"CDISPD separato confermato in CTE; bonus 41 € in bolletta luce per il primo anno per clienti TIM.","flat":null},
+  {"operatore":"TIM","nome":"Energia Fisso Flat","tipo":"RATA","prezzo":0.196,"f23":null,"soglia":0,"coeff":1,"spread":0,"pcv":140,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Rata fissa mensile con conguaglio annuale a consumo; non è una flat all-inclusive a forfait.","flat":null},
+  {"operatore":"FASTWEB","nome":"Luce FIX","tipo":"FISSO","prezzo":0.198,"f23":null,"soglia":null,"coeff":1,"spread":0,"pcv":156,"bonus":0,"disp":true,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"Prezzo fisso standard; possibile sconto convergenza 60 €/anno per clienti con linea Fastweb Internet attiva.","flat":null},
+  {"operatore":"ENEL","nome":"Luce e Giga","tipo":"FISSO","prezzo":0.211,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":156,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","codice":"Enel_Luce_e_Giga_26WR13T","note":"Prezzo base 0,211 €/kWh; PCV 156 €/anno; CDISPD separato. Possibile sconto dual gas Enel (0,1899 €/kWh).","flat":null},
+  {"operatore":"OPTIMA","nome":"Super Casa Smart Fissa","tipo":"FISSO","prezzo":0.2217,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":144,"bonus":0,"disp":true,"stato":"DATI PARZIALI","scadenza":"2026-12-31","note":"Prezzo bloccato primo anno; CDISPD separato; canone unico integrabile con telefonia e gas.","flat":null},
+  {"operatore":"OCTOPUS","nome":"Flex","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.0165,"pcv":108,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,0165 €/kWh; PCV 108 €/anno; tariffa variabile molto competitiva.","flat":null},
+  {"operatore":"ACEA","nome":"Come Noi Luce","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.0185,"pcv":108,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,0185 €/kWh; PCV 108 €/anno; energia da fonti rinnovabili certificate.","flat":null},
+  {"operatore":"EDISON","nome":"Dynamic Luce","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.0195,"pcv":120,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,0195 €/kWh; PCV 120 €/anno; bonus progressivo fedeltà.","flat":null},
+  {"operatore":"HERA COMM","nome":"Prezzo Netto Casa","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.021,"pcv":138,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,021 €/kWh; PCV 138 €/anno.","flat":null},
+  {"operatore":"SORGENIA","nome":"Next Energy Sunlight","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.021,"pcv":118.8,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,021 €/kWh; PCV 118,80 €/anno; sconto fedeltà Green.","flat":null},
+  {"operatore":"PLENITUDE","nome":"Trend Casa Luce","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.022,"pcv":144,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,022 €/kWh; PCV 144 €/anno; sconto 12 € con domiciliazione bancaria.","flat":null},
+  {"operatore":"DUFERCO","nome":"D-Start Luce","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.024,"pcv":114,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,024 €/kWh; commercializzazione 114 €/anno.","flat":null},
+  {"operatore":"FASTWEB","nome":"Luce FLEX","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.026,"pcv":156,"bonus":0,"disp":true,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"PUN Index GME + spread 0,026 €/kWh; sconto convergenza 60 €/anno per clienti Fastweb Internet.","flat":null},
+  {"operatore":"WINDTRE","nome":"50 Special","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1.1,"spread":0.0139,"pcv":78,"bonus":0,"disp":true,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"Prezzo scontato primi 24 mesi per clienti con linea telefonica WINDTRE attiva; sconto 50% su PCV e spread.","flat":null},
+  {"operatore":"WINDTRE","nome":"New Start Casa","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1.1,"spread":0.0278,"pcv":157.11,"bonus":0,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Offerta aperta a tutti i clienti; PUN Index GME + spread 0,0278 €/kWh.","flat":null},
+  {"operatore":"IREN","nome":"10 per Tre","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1.1,"spread":0.0332,"pcv":159,"bonus":30,"disp":true,"stato":"CTE DISPONIBILE","scadenza":"2026-12-31","note":"Bonus 30 € suddiviso nelle prime bollette; PUN Index GME + spread; CDISPD separato.","flat":null},
+  {"operatore":"OPTIMA","nome":"Super Casa Smart Variabile","tipo":"VARIABILE","prezzo":0,"f23":0,"soglia":0,"coeff":1,"spread":0.0803,"pcv":108,"bonus":0,"disp":true,"stato":"DATI PARZIALI","scadenza":"2026-12-31","note":"Spread 0,0803 €/kWh su PUN; PCV 108 €/anno; fattura unica multiservizio.","flat":null},
+  {"operatore":"OPTIMA","nome":"Super Casa Smart Mista Switch","tipo":"MISTA","prezzo":0,"f23":0,"soglia":0,"coeff":0.7,"spread":0.09798,"pcv":108,"bonus":0,"disp":true,"stato":"DATI PARZIALI","scadenza":"2026-12-31","note":"70% PUN + 30% fisso a 0,1866 €/kWh; verificare requisiti voltura/switch.","flat":null},
+  {"operatore":"FASTWEB","nome":"Luce FLAT START","tipo":"FLAT","prezzo":null,"f23":null,"soglia":800,"coeff":0,"spread":0,"pcv":0,"bonus":0,"disp":false,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"Canone 47 €/mese ALL-IN fino a 800 kWh/anno; include imposte, rete e dispacciamento.","flat":47},
+  {"operatore":"FASTWEB","nome":"Luce FLAT LIGHT","tipo":"FLAT","prezzo":null,"f23":null,"soglia":1500,"coeff":0,"spread":0,"pcv":0,"bonus":0,"disp":false,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"Canone 64 €/mese ALL-IN fino a 1.500 kWh/anno; include imposte, rete e dispacciamento.","flat":64},
+  {"operatore":"FASTWEB","nome":"Luce FLAT PRO","tipo":"FLAT","prezzo":null,"f23":null,"soglia":2500,"coeff":0,"spread":0,"pcv":0,"bonus":0,"disp":false,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"Canone 87 €/mese ALL-IN fino a 2.500 kWh/anno; include imposte, rete e dispacciamento.","flat":87},
+  {"operatore":"FASTWEB","nome":"Luce FLAT MAXI","tipo":"FLAT","prezzo":null,"f23":null,"soglia":3500,"coeff":0,"spread":0,"pcv":0,"bonus":0,"disp":false,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"Canone 109 €/mese ALL-IN fino a 3.500 kWh/anno; include imposte, rete e dispacciamento.","flat":109},
+  {"operatore":"FASTWEB","nome":"Luce FLAT ULTRA","tipo":"FLAT","prezzo":null,"f23":null,"soglia":4500,"coeff":0,"spread":0,"pcv":0,"bonus":0,"disp":false,"stato":"CONDIZIONATA","scadenza":"2026-12-31","note":"Canone 130 €/mese ALL-IN fino a 4.500 kWh/anno; include imposte, rete e dispacciamento.","flat":130},
+  {"operatore":"IREN","nome":"Day monoraria","tipo":"FISSO","prezzo":0.1835,"f23":0,"soglia":0,"coeff":1,"spread":0,"pcv":147,"bonus":0,"disp":true,"stato":"SCADUTA","scadenza":"2026-10-11","note":"Adesioni terminate l'11/10/2026; visibile solo se selezionato Mostra scadute.","flat":null},
+  {"operatore":"IREN","nome":"Day bioraria","tipo":"BIORARIA","prezzo":0.1435,"f23":0.2031,"soglia":0,"coeff":1,"spread":0,"pcv":147,"bonus":0,"disp":true,"stato":"SCADUTA","scadenza":"2026-10-11","note":"Adesioni terminate l'11/10/2026; F1 0,1435 € / F23 0,2031 €.","flat":null},
+  {"operatore":"IREN","nome":"Sottocasa","tipo":"SCAGLIONI","prezzo":0.1581,"f23":0.1911,"soglia":4000,"coeff":1,"spread":0,"pcv":159,"bonus":0,"disp":true,"stato":"SCADUTA","scadenza":"2026-10-11","note":"Adesioni terminate l'11/10/2026; fino a 4.000 kWh/anno.","flat":null}
+];
+
+// Active state offers array (starts with verified baseline, can be updated by server or local storage)
+let OFFERS = JSON.parse(JSON.stringify(BASE_OFFERS));
+
+// Formatting helpers
+const euro = n => (n === null || n === undefined || isNaN(n)) ? '—' : new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(n);
+const pct = n => (n === null || n === undefined || isNaN(n)) ? '—' : new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(n) + '%';
+const get = id => Number(document.getElementById(id)?.value || 0);
+const check = id => Boolean(document.getElementById(id)?.checked);
+const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const DISCOUNT_INFO = {
+  'WINDTRE|50 Special': 'GIÀ INCLUSO: sconto 50% su PCV e spread per 24 mesi per clienti aventi diritto.',
+  'WINDTRE|New Start Casa': 'POSSIBILE SCONTO: per clienti linea telefonica WINDTRE attiva.',
+  'TIM|Energia Fisso Special': 'BONUS CONDIZIONATO: 41 € sulla bolletta luce per il primo anno.',
+  'TIM|Energia Fisso Flat': 'BONUS TIM: verificare requisiti specifici in CTE.',
+  'FASTWEB|Fix per Te': 'GIÀ INCLUSO: prezzo promozionale 0,119 €/kWh e PCV 144 €/anno.',
+  'FASTWEB|Luce FIX': 'POSSIBILE SCONTO convergenza mobile/fibra 60 €/anno.',
+  'FASTWEB|Luce FLEX': 'POSSIBILE SCONTO convergenza mobile/fibra 60 €/anno.',
+  'ENEGAN|Famiglia Condivisa': 'POSSIBILE SCONTO PCV 50%: condizioni da confermare in CTE.'
+};
+
+function promo(o){
+  if(o.operatore === 'ENEL' && o.nome === 'Luce e Giga') return 'POSSIBILE sconto dual gas Enel: 0,1899 €/kWh; con addebito diretto: 0,1793 €/kWh.';
+  if(o.operatore === 'ENEL' && o.nome === 'Flash Super Luce') return 'POSSIBILE sconto pagamento: 0,1594 €/kWh con addebito diretto primi 24 mesi.';
+  return DISCOUNT_INFO[o.operatore + '|' + o.nome] || ((o.operatore === 'FASTWEB' && o.tipo === 'FLAT') ? 'POSSIBILE SCONTO convergenza sul canone Flat.' : 'Nessuno sconto condizionato aggiuntivo.');
+}
+
+function status(o){
+  const p = promo(o);
+  if(p.startsWith('GIÀ INCLUSO')) return p;
+  if(p.startsWith('POSSIBILE')) return p;
+  return 'Nessuno sconto aggiuntivo applicato.';
+}
+
+// Algorithmic calculation of an offer with official ARERA parameters
+function calc(o){
+  const k = currentAnnualK ?? get('kwh'), f = get('f1'), p = get('potenza');
+  if(!k || k < 0 || !p || f < 0 || f > k) return { reason: 'Controllare kWh, F1 e potenza contatore' };
+  const cond = check('condizionate');
+  
+  if(o.scadenza && new Date(o.scadenza + 'T23:59:59').getTime() < Date.now()){
+    if(!check('scadute')) return { reason: 'CTE scaduta il ' + o.scadenza };
+  }
+  if(o.stato === 'SCADUTA' && !check('scadute')) return { reason: 'Offerta scaduta' };
+  if(o.stato === 'SCADUTA') return { reason: 'Offerta scaduta (non consigliabile)' };
+  if(o.stato === 'CONDIZIONATA' && !cond) return { reason: 'Richiede requisiti speciali (seleziona verifica idoneità)' };
+  if(o.stato === 'NON CONFRONTABILE' || o.stato === 'DATI MANCANTI') return { reason: 'CTE o parametri incompleti' };
+  
+  let total, energia = 0, pcv = 0, disp = 0, rete = 0, oneri = 0, accisa = 0, iva = 0;
+  const pun = get('pun');
+  
+  if(o.tipo === 'FLAT'){
+    if(o.flat == null || o.soglia == null) return { reason: 'Canone o soglia mancante' };
+    if(k > o.soglia) return { reason: 'Consumo oltre la soglia Flat (' + o.soglia + ' kWh)' };
+    total = o.flat * 12 + get('rai') + get('altre');
+    return { total, reason: 'Flat ALL-IN entro ' + o.soglia + ' kWh/anno' };
+  }
+
+  if(o.pcv == null) return { reason: 'PCV mancante' };
+  
+  if(o.tipo === 'FISSO' || o.tipo === 'RATA'){
+    if(o.prezzo == null) return { reason: 'Prezzo energia mancante' };
+    energia = k * o.prezzo;
+  } else if(o.tipo === 'BIORARIA'){
+    if(o.prezzo == null || o.f23 == null) return { reason: 'Prezzi fasce orarie mancanti' };
+    energia = f * o.prezzo + (k - f) * o.f23;
+  } else if(o.tipo === 'SCAGLIONI'){
+    if(o.prezzo == null || o.f23 == null || o.soglia == null) return { reason: 'Prezzi scaglioni mancanti' };
+    energia = Math.min(k, o.soglia) * o.prezzo + Math.max(0, k - o.soglia) * o.f23;
+  } else if(['VARIABILE', 'MISTA'].includes(o.tipo)){
+    if(o.coeff == null || o.spread == null) return { reason: 'Formula PUN mancante' };
+    energia = o.tipo === 'MISTA' ? k * (0.7 * (pun + 0.06) + 0.3 * 0.1866) : k * (pun * o.coeff + o.spread);
+  } else return { reason: 'Tipologia tariffaria non supportata' };
+
+  pcv = o.pcv;
+  disp = k * get('disp');
+  rete = get('retef') + p * get('retep') + k * get('rete');
+  oneri = k * (get('asos') + get('arim')) + (check('residente') ? 0 : get('onerif'));
+  accisa = Math.max(0, k - get('esenti')) * get('accisa');
+  let base = energia + pcv + disp + rete + oneri + accisa;
+  iva = base * get('iva') / 100;
+  total = base + iva + get('rai') + get('altre');
+
+  return { total, reason: o.stato === 'DATI PARZIALI' ? 'Stima: verificare CTE' : 'Verificare CTE vigente' };
+}
+
+let last = null;
+let currentAnnualK = null;
+
+function setConsumptionMode(){
+  let mode = document.querySelector('input[name="consumptionMode"]:checked')?.value || 'annual';
+  let period = mode === 'period';
+  document.getElementById('periodFields')?.classList.toggle('hidden', !period);
+  const lbl = document.getElementById('consumptionLabel');
+  if(lbl && lbl.firstChild) lbl.firstChild.textContent = period ? 'Totale kWh consumati nel periodo indicato dalle date ' : 'Totale kWh consumati negli ultimi 12 mesi ';
+  updatePreview();
+}
+
+function consumptionAnnual(){
+  let raw = Number(document.getElementById('kwh')?.value || 0);
+  if(!(raw > 0)) throw Error('Inserisci il consumo in kWh (campo obbligatorio).');
+  let mode = document.querySelector('input[name="consumptionMode"]:checked')?.value || 'annual';
+  if(mode !== 'period') {
+    return { k: raw, description: '12 mesi di consumi effettivi (' + raw.toLocaleString('it-IT') + ' kWh)' };
+  }
+  let a = document.getElementById('periodStart')?.value, b = document.getElementById('periodEnd')?.value;
+  if(!a || !b) throw Error('Inserisci entrambe le date del periodo consumi (Inizio e Fine).');
+  let days = Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000) + 1;
+  if(!(days >= 1 && days <= 366)) throw Error('Le date del periodo devono essere valide e coprire al massimo 366 giorni.');
+  return { k: raw * 365 / days, description: raw.toLocaleString('it-IT') + ' kWh rilevati in ' + days + ' giorni (annualizzati)' };
+}
+
+function updatePreview(){
+  let el = document.getElementById('annualizedPreview');
+  if(!el) return;
+  try {
+    let r = consumptionAnnual();
+    el.textContent = 'Base di confronto standardizzata: ' + Math.round(r.k).toLocaleString('it-IT') + ' kWh/anno. ' + r.description;
+  } catch(e) {
+    el.textContent = 'Inserisci i kWh consumati per calcolare la proiezione annua standardizzata.';
+  }
+}
+
+function annualSpend(){
+  let noSpend = document.getElementById('noAnnualSpend')?.checked;
+  if(noSpend){
+    let auto = estimateFromLastBill();
+    if(auto) return auto;
+    return { spend: null, basis: 'Consumo annuo noto; spesa annua storica non disponibile', quality: 'Confronto costi delle offerte' };
+  }
+  const v = get('spesa');
+  if(!(v > 0)) throw Error('Inserisci la spesa annua del cliente in euro (Step 3).');
+  return { spend: v + get('rai'), basis: 'Spesa annua complessiva luce al netto del canone RAI, aggiunto separatamente', quality: 'Dichiarata dal cliente' };
+}
+
+function estimateFromLastBill(){
+  const q = Number(document.getElementById('ultimoKwh')?.value || 0),
+        b = Number(document.getElementById('ultimoEuro')?.value || 0),
+        f = Number(document.getElementById('stimaFissoMensile')?.value || 25);
+  if(!(q > 0 && b > 0 && f >= 0)) return null;
+  const start = document.getElementById('ultimoDal')?.value, end = document.getElementById('ultimoAl')?.value;
+  let months = 2;
+  if(start && end){
+    const days = Math.round((new Date(end + 'T12:00:00') - new Date(start + 'T12:00:00')) / 86400000) + 1;
+    if(days >= 1 && days <= 366) months = days * 12 / 365;
+  }
+  let k;
+  try { k = consumptionAnnual().k; } catch(e) { return null; }
+  const periodFixed = f * months;
+  if(b <= periodFixed) return null;
+  const annualNoRai = 12 * f + (b - periodFixed) * k / q;
+  if(!(annualNoRai > 0 && Number.isFinite(annualNoRai))) return null;
+  return {
+    spend: annualNoRai + get('rai'),
+    basis: 'STIMA INDICATIVA ricostruita dall’ultima fattura (' + q + ' kWh, ' + euro(b) + ')',
+    quality: 'Quota fissa presunta: ' + f.toFixed(2) + ' €/mese IVA inclusa'
+  };
+}
+
+function refreshEstimate(){
+  const el = document.getElementById('estimatePreview');
+  if(!el) return;
+  const r = estimateFromLastBill();
+  el.textContent = r 
+    ? '🟡 Spesa annua stimata: ' + euro(r.spend - get('rai')) + ' (senza RAI). ' + r.quality 
+    : 'Inserisci i kWh e l\'importo dell\'ultima fattura nello Step 4 per calcolare la stima automatica.';
+}
+
+function chooseAnnualSpend(unknown){
+  const chk = document.getElementById('noAnnualSpend');
+  if(chk) chk.checked = unknown;
+  toggleNoAnnualSpend();
+}
+
+function toggleNoAnnualSpend(){
+  const on = Boolean(document.getElementById('noAnnualSpend')?.checked);
+  document.getElementById('btnSpendKnown')?.classList.toggle('chosen', !on);
+  document.getElementById('btnSpendUnknown')?.classList.toggle('chosen', on);
+  
+  const spesaEl = document.getElementById('spesa');
+  if(spesaEl) spesaEl.disabled = on;
+  
+  const bill = document.getElementById('lastBillStep');
+  if(bill){
+    bill.open = on;
+    bill.style.opacity = on ? '1' : '0.65';
+    bill.querySelectorAll('input').forEach(el => el.disabled = !on);
+  }
+  
+  const est = document.getElementById('estimateHelp');
+  if(est) est.style.display = on ? 'block' : 'none';
+  
+  const annual = document.getElementById('annualFields');
+  if(annual) annual.style.display = on ? 'none' : 'block';
+  
+  document.getElementById('inputError').textContent = '';
+  refreshEstimate();
+}
+
+function tab(t){
+  for(const x of ['input', 'results', 'reports']){
+    const view = document.getElementById(x + 'View');
+    const btn = document.getElementById('tab' + x[0].toUpperCase() + x.slice(1));
+    if(view) view.classList.toggle('hidden', x !== t);
+    if(btn) btn.classList.toggle('active', x === t);
+  }
+  if(t === 'results'){
+    const rv = document.getElementById('resultsView');
+    if(rv) rv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(t === 'reports'){
+    const rp = document.getElementById('reportsView');
+    if(rp) rp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// EXECUTE COMPARISON DISCOVER ENGINE
+function discover(){
+  const err = document.getElementById('inputError');
+  err.textContent = '';
+  
+  try {
+    const supplierField = document.getElementById('fornitoreAttuale');
+    const currentSupplier = supplierField?.value;
+    supplierField?.classList.toggle('invalid', !currentSupplier);
+    if(!currentSupplier) throw Error('Seleziona il fornitore attuale del cliente (Step 1).');
+
+    let cons = consumptionAnnual(), k = cons.k, f = get('f1');
+    let cMode = document.querySelector('input[name="consumptionMode"]:checked')?.value || 'annual';
+    if(cMode === 'period'){
+      const original = Number(document.getElementById('kwh')?.value || 0);
+      if(f > original) throw Error('I kWh in fascia F1 non possono superare il totale dei kWh dello stesso periodo.');
+      f = f * k / original;
+    } else if(f > k){
+      throw Error('I kWh in fascia F1 non possono superare i kWh annui complessivi.');
+    }
+
+    if(!check('residente')) throw Error('Questo comparatore è configurato per utenze domestiche residenti.');
+    if(!(k > 0 && document.getElementById('potenza')?.value && get('potenza') > 0)){
+      throw Error('Seleziona la potenza impegnata del contatore (kW).');
+    }
+
+    if(!document.getElementById('f1')?.value || f > k){
+      f = Math.round(k / 3);
+      const f1Input = document.getElementById('f1');
+      if(f1Input) f1Input.value = f;
+    }
+    if(f < 0) throw Error('Il consumo F1 non può essere negativo.');
+
+    currentAnnualK = k;
+    let noSpend = Boolean(document.getElementById('noAnnualSpend')?.checked);
+    let autoEstimate = noSpend ? estimateFromLastBill() : null;
+    let estimated = Boolean(autoEstimate);
+    let { spend, basis, quality } = noSpend 
+      ? (autoEstimate || { spend: null, basis: 'Consumo annuo noto (' + k.toLocaleString('it-IT') + ' kWh); spesa storica non indicata', quality: 'Confronto costi nuove offerte' })
+      : annualSpend();
+    
+    let noReference = noSpend && !estimated;
+    basis += ' &bull; ' + cons.description;
+
+    // Filter out offers from the customer's current supplier
+    let data = OFFERS.filter(o => currentSupplier === 'ALTRO' || o.operatore !== currentSupplier).map(o => {
+      let c = calc(o);
+      let saving = (!noReference && Number.isFinite(c.total)) ? spend - c.total : null;
+      let ris = saving != null && spend > 0 ? (saving / spend * 100) : null;
+      let eligible = Number.isFinite(c.total) && (noReference ? true : saving > 0);
+      return { ...o, ...c, saving, ris, eligible };
+    });
+
+    // Sort eligible offers: by savings descending (or by total ascending if no historical reference)
+    let eligible = data.filter(x => x.eligible && x.stato === 'CTE DISPONIBILE' && (!x.scadenza || new Date(x.scadenza + 'T23:59:59') >= new Date()) && (x.stato !== 'CONDIZIONATA' || check('condizionate')))
+                       .sort((a, b) => noReference ? a.total - b.total : b.saving - a.saving);
+
+    let worst = data.filter(x => Number.isFinite(x.total)).sort((a, b) => b.total - a.total).slice(0, 3);
+    let worstKeys = new Set(worst.map(x => x.operatore + '|' + x.nome));
+    let rest = data.slice().sort((a, b) => (a.eligible ? 0 : a.total != null ? 1 : 2) - (b.eligible ? 0 : b.total != null ? 1 : 2) || (a.total != null && b.total != null ? a.total - b.total : a.operatore.localeCompare(b.operatore)));
+
+    let proposals = eligible.slice(0, 3);
+    const fixedChoice = eligible.find(x => ['FISSO', 'BIORARIA', 'SCAGLIONI', 'RATA'].includes(x.tipo));
+    if(fixedChoice && !proposals.some(x => x.operatore === fixedChoice.operatore && x.nome === fixedChoice.nome)){
+      proposals = [...proposals.slice(0, 2), fixedChoice];
+    }
+
+    last = { spend, basis, quality, k, eligible, data, currentSupplier, proposals, estimated };
+
+    // 1. SENSITIVITY FORECAST (FIXED VS VARIABLE)
+    const bestFixed = data.filter(x => x.eligible && ['FISSO', 'BIORARIA', 'SCAGLIONI'].includes(x.tipo)).sort((a, b) => a.total - b.total)[0];
+    const bestVariable = data.filter(x => x.eligible && ['VARIABILE', 'MISTA'].includes(x.tipo)).sort((a, b) => a.total - b.total)[0];
+    let forecastText = '<b>Non ci sono dati sufficienti per calcolare la sensibilità fisso vs variabile.</b> Inserisci tariffe complete con PUN valido.';
+    
+    if(bestFixed && bestVariable){
+      let currentDiff = bestVariable.total - bestFixed.total;
+      let punVal = get('pun');
+      let down = bestVariable.total - k * punVal * 0.15 * (bestVariable.tipo === 'MISTA' ? 0.7 : (bestVariable.coeff || 1)) - bestFixed.total;
+      let up = bestVariable.total + k * punVal * 0.15 * (bestVariable.tipo === 'MISTA' ? 0.7 : (bestVariable.coeff || 1)) - bestFixed.total;
+      let label = currentDiff > 0 ? 'Il PREZZO FISSO è oggi più economico' : currentDiff < 0 ? 'Il PREZZO VARIABILE è oggi più economico' : 'Costo equivalente oggi';
+      
+      forecastText = `
+        <div style="font-size:15px; font-weight:800; color:var(--text-primary); margin-bottom:6px;">${label}</div>
+        <div>
+          <b>Fisso:</b> ${escape(bestFixed.operatore)} ${escape(bestFixed.nome)} &mdash; <b>${euro(bestFixed.total)}</b>/anno.<br/>
+          <b>Variabile:</b> ${escape(bestVariable.operatore)} ${escape(bestVariable.nome)} &mdash; <b>${euro(bestVariable.total)}</b>/anno.
+        </div>
+        <div style="margin-top:8px; font-size:13px; color:var(--text-secondary);">
+          Simulazione oscillazioni PUN: Se il PUN scende del 15%: differenza <b>${euro(down)}</b>/anno &bull; A PUN invariato: differenza <b>${euro(currentDiff)}</b>/anno &bull; Se il PUN sale del 15%: differenza <b>${euro(up)}</b>/anno.<br/>
+          <b>${(down <= 0 && up <= 0) ? 'Il Variabile rimane più economico in tutti e tre gli scenari.' : (down >= 0 && up >= 0) ? 'Il Fisso protegge e rimane più economico in tutti gli scenari.' : 'Risultato dipendente dalla volatilità del PUN: il Fisso offre certezza del costo, il Variabile segue i cali di mercato.'}</b>
+        </div>
+      `;
+    }
+    
+    const fcEl = document.getElementById('forecast');
+    if(fcEl) {
+      fcEl.innerHTML = forecastText + `<div style="font-size:11px; color:var(--text-muted); margin-top:6px;">Parametri applicati: ${escape(document.getElementById('riferimento')?.value || 'Settembre 2026')}</div>`;
+    }
+
+    // 2. FIRST CHOICE CARD
+    const first = document.getElementById('first');
+    const supplierText = currentSupplier === 'ALTRO' ? 'Altro fornitore' : currentSupplier;
+
+    if(eligible.length){
+      let b = eligible[0];
+      if(noReference){
+        first.innerHTML = `
+          <div style="background:var(--bg-secondary); border:1px solid var(--border-medium); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
+            <span class="tag good" style="margin-bottom:8px;">CLASSIFICA COSTO ANNUO STIMATO DELLE OFFERTE</span>
+            <div style="font-size:26px; font-weight:900; margin:8px 0; color:var(--text-primary); font-family:var(--font-display);">${escape(b.operatore)} &mdash; ${escape(b.nome)}</div>
+            <p style="font-size:15px; margin-bottom:12px;">Consumo annuo cliente: <b>${k.toLocaleString('it-IT')} kWh</b> &bull; Nuova spesa annua prevista: <b style="color:var(--mira-emerald); font-size:22px;">${euro(b.total)}</b></p>
+            <div class="divieto-rosso">RISPARMIO IN € NON QUANTIFICABILE: non è stata indicata la spesa attuale del cliente (${escape(supplierText)}). Inserisci l'importo o compila la fattura nello Step 4 per quantificare il risparmio esatto.</div>
+            <p class="note"><b>Dettagli CTE:</b> ${escape(b.note)}</p>
+          </div>
+        `;
+      } else {
+        first.innerHTML = `
+          <div style="background:var(--bg-secondary); border:1px solid var(--border-medium); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
+            ${estimated ? '<div class="estimated-yellow"><b>🟡 RISPARMIO IPOTETICO — STIMA DA ULTIMA BOLLETTA</b><p style="font-size:13px; margin-top:4px;">La spesa di partenza è stata ricostruita separando la quota fissa presunta. Importi e percentuali sono simulazioni orientative.</p></div>' : ''}
+            <p class="note"><b>Fornitore attuale:</b> ${escape(supplierText)} &rarr; <b>Nuova proposta consigliata:</b> ${escape(b.operatore)}</p>
+            <div style="font-size:26px; font-weight:900; margin:10px 0; color:var(--text-primary); font-family:var(--font-display);">${escape(b.operatore)} &bull; ${escape(b.nome)}</div>
+            
+            <div class="saving-highlight-box">
+              <div>
+                <small style="font-size:12px; font-weight:800; color:var(--text-muted);">${estimated ? "RISPARMIO IPOTETICO STIMATO" : "RISPARMIO ANNUO PREVISTO"}</small>
+                <strong>${euro(b.saving)}</strong>
+              </div>
+              <div>
+                <small style="font-size:12px; font-weight:800; color:var(--text-muted);">PERCENTUALE DI RISPARMIO</small>
+                <strong>${pct(b.ris)}</strong>
+              </div>
+            </div>
+
+            <div class="metrics-3col" style="margin:18px 0;">
+              <div style="background:var(--bg-tertiary); padding:16px; border-radius:var(--radius-md);">
+                <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Spesa Attuale ${estimated ? "(Ipotetica)" : "(Di Partenza)"}</span>
+                <div style="font-size:22px; font-weight:800; margin-top:4px;">${euro(spend)}</div>
+              </div>
+              <div style="background:var(--bg-tertiary); padding:16px; border-radius:var(--radius-md);">
+                <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Nuova Spesa Annua Prevista</span>
+                <div style="font-size:22px; font-weight:800; margin-top:4px; color:var(--mira-emerald);">${euro(b.total)}</div>
+              </div>
+              <div style="background:var(--bg-tertiary); padding:16px; border-radius:var(--radius-md);">
+                <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Risparmio Annuo Calcolato</span>
+                <div style="font-size:22px; font-weight:800; margin-top:4px; color:var(--tone-green-text);">${euro(b.saving)} (${pct(b.ris)})</div>
+              </div>
+            </div>
+            <p class="note"><b>Sconti &amp; Promozioni:</b> ${escape(status(b))}<br/><b>Condizioni CTE:</b> ${escape(b.reason)}. ${escape(b.note)}</p>
+          </div>
+        `;
+      }
+    } else {
+      first.innerHTML = `
+        <div style="background:var(--bg-secondary); border:1px solid var(--border-medium); border-radius:var(--radius-lg); padding:20px;">
+          <p class="note"><b>Fornitore attuale:</b> ${escape(supplierText)} (offerte dello stesso operatore escluse)</p>
+          <p class="err" style="margin-top:8px;">Nessuna offerta calcolabile produce un risparmio annuo positivo con i parametri inseriti. Controlla la spesa inserita, la potenza contatore o consulta l'elenco completo delle alternative sotto.</p>
+        </div>
+      `;
+    }
+
+    // 3. ALL OFFERS RANKING TABLE
+    document.getElementById('rows').innerHTML = rest.map(o => `
+      <tr class="${worstKeys.has(o.operatore + '|' + o.nome) ? 'worst' : ''}">
+        <td>
+          <span class="tag ${worstKeys.has(o.operatore + '|' + o.nome) ? 'bad' : o.eligible ? 'good' : o.total != null ? 'warning' : 'bad'}">
+            ${worstKeys.has(o.operatore + '|' + o.nome) ? 'SCONSIGLIATA · TRA LE PIÙ CARE' : o.eligible ? (noReference ? 'Costo calcolabile' : 'Risparmio positivo') : o.total != null ? 'Non conveniente' : 'Non calcolabile'}
+          </span>
+        </td>
+        <td><b>${escape(o.operatore)}</b><br/><span style="font-size:12px; color:var(--text-secondary);">${escape(o.nome)}</span></td>
+        <td class="num">${o.total != null ? euro(o.total) : '—'}</td>
+        <td class="num">${o.saving != null ? euro(o.saving) : 'NON DISP.'}</td>
+        <td class="num">${o.ris != null ? pct(o.ris) : 'NON DISP.'}</td>
+        <td>${escape(status(o))}</td>
+        <td style="font-size:12px;">${escape(o.note)}</td>
+      </tr>
+    `).join('');
+
+    // 4. THREE CLIENT REPORT CARDS WITH GRAPHICAL COMPARISON BARS
+    document.getElementById('reports').innerHTML = proposals.map((o, i) => {
+      let width = spend ? Math.min(100, Math.max(10, Math.round(100 * o.total / Math.max(spend, o.total)))) : 100;
+      let issued = new Date();
+      let deadline = new Date(issued.getTime() + 72 * 3600000);
+      if(o.scadenza){
+        let end = new Date(o.scadenza + 'T23:59:59');
+        if(end < deadline) deadline = end;
+      }
+      let dt = d => d.toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
+
+      return `
+        <article class="report" id="report${i}">
+          <div class="reporthead">
+            <span>BISP&amp;D MIRA &bull; Scheda Consulenza</span>
+            <span style="font-size:13px; font-weight:600; color:var(--text-secondary);">${new Date().toLocaleDateString('it-IT')}</span>
+          </div>
+          <p class="small" style="color:var(--text-muted); margin-bottom:10px;">Internet &bull; Smartphone &bull; Computer &bull; Energia &bull; Piazza della Costituzione 68, Piombino &bull; www.bisped.net</p>
+
+          <div class="validity">
+            <b>Data e ora emissione:</b> ${dt(issued)} &bull; <b>Termine massimo richiesta:</b> ${dt(deadline)}<br/>
+            <b>Validità proposta commerciale 72 ore</b> (o entro scadenza CTE ${escape(o.scadenza || 'vigente')}), salvo cessazione promozionale anticipata del fornitore.
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border-light); margin:12px 0;"/>
+
+          <div class="choice-banner">${i === 0 ? "★ PRIMA SCELTA RACCOMANDATA" : "ALTERNATIVA " + (i + 1)}</div>
+          <p class="customer-motto">Il passato è passato. Insieme gestiamo il futuro!</p>
+          <p class="customer-explain">I prezzi dell’energia e le abitudini cambiano. Questa simulazione calcola matematicamente l'impatto economico futuro sui tuoi consumi con condizioni certe.</p>
+
+          <p class="small" style="margin-bottom:8px;">
+            <b>Fornitore attuale:</b> ${escape(supplierText)} &nbsp;&rarr;&nbsp; <b>Nuova proposta:</b> ${escape(o.operatore)}
+          </p>
+          <span class="tag good" style="margin-bottom:10px;">PROPOSTA ${i + 1} &bull; ${escape(['VARIABILE', 'MISTA'].includes(o.tipo) ? 'PREZZO INDICIZZATO (PUN)' : 'PREZZO FISSO BLOCCATO')}</span>
+
+          <h3>${escape(o.operatore)} &mdash; ${escape(o.nome)}</h3>
+          <p style="font-size:14px; margin-bottom:12px;">
+            Consumo annuo cliente: <b>${k.toLocaleString('it-IT')} kWh</b> &bull; Potenza contatore: <b>${get('potenza')} kW</b><br/>
+            PUN applicato: <b>${get('pun').toFixed(6)} €/kWh</b> (${escape(document.getElementById('riferimento')?.value || 'Settembre 2026')})
+          </p>
+
+          ${estimated ? '<div class="estimated-yellow"><b>🟡 ATTENZIONE: RISPARMIO IPOTETICO DA ULTIMA BOLLETTA</b><p style="font-size:12px; margin-top:4px;">Spesa di partenza ricostruita da una singola fattura. La differenza è una stima indicativa e non un risparmio contrattuale garantito.</p></div>' : ''}
+
+          <div class="metrics-3col" style="margin:14px 0;">
+            <div style="background:var(--bg-tertiary); padding:14px; border-radius:var(--radius-md);">
+              <span style="font-size:11px; font-weight:700; color:var(--text-secondary);">Spesa Attuale ${estimated ? "(Ipotetica)" : "(Di Riferimento)"}</span>
+              <div style="font-size:19px; font-weight:800; margin-top:2px;">${noReference ? "NON DISPONIBILE" : euro(spend)}</div>
+            </div>
+            <div style="background:var(--bg-tertiary); padding:14px; border-radius:var(--radius-md);">
+              <span style="font-size:11px; font-weight:700; color:var(--text-secondary);">Nuova Spesa Annua Stimata</span>
+              <div style="font-size:19px; font-weight:800; margin-top:2px; color:var(--mira-emerald);">${euro(o.total)}</div>
+            </div>
+            <div style="background:var(--bg-tertiary); padding:14px; border-radius:var(--radius-md);">
+              <span style="font-size:11px; font-weight:700; color:var(--text-secondary);">Risparmio Annuo Previsto</span>
+              <div style="font-size:19px; font-weight:800; margin-top:2px; color:var(--tone-green-text);">${noReference ? "NON CALCOLABILE" : euro(o.saving)} ${noReference ? "" : "(" + pct(o.ris) + ")"}</div>
+            </div>
+          </div>
+
+          ${noReference ? '<div class="divieto-rosso">RISPARMIO IN € NON QUANTIFICABILE: manca la spesa di partenza. Il confronto evidenzia il costo annuo della nuova offerta.</div>' : `
+            <div class="barline"><span>Oggi:</span><div class="track"><div class="fill" style="width:100%"></div></div><b>${euro(spend)}</b></div>
+            <div class="barline"><span>Proposta:</span><div class="track"><div class="fill new" style="width:${width}%"></div></div><b style="color:var(--mira-emerald);">${euro(o.total)}</b></div>
+          `}
+
+          <p class="small" style="margin-top:14px;"><b>Sconti &amp; Promozioni:</b> ${escape(status(o))}</p>
+          <p class="small"><b>Note Tecniche CTE:</b> ${escape(o.reason)}. ${escape(o.note)}</p>
+          <p class="small" style="font-size:11px; color:var(--text-muted); margin-top:8px;">Canone RAI statale (€90/anno) compreso su entrambe le stime. Validità massima 72 ore dalla data di emissione. Simulazione basata su delibere ARERA vigenti.</p>
+
+          <div class="toolbar noprint" style="margin-top:16px;">
+            <button class="action-primary" style="width:auto; padding:10px 22px; font-size:14px;" onclick="printReport(${i})">
+              🖨️ Stampa questo Report / Salva PDF
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('') || '<p>Nessun report generabile con i parametri inseriti.</p>';
+
+    currentAnnualK = null;
+    tab('results');
+  } catch(e) {
+    currentAnnualK = null;
+    err.textContent = e.message;
+    showToast(e.message, 'error');
+  }
+}
+
+// Print single report card
+function printReport(i){
+  document.querySelectorAll('.report').forEach((el, j) => el.classList.toggle('printselected', i === j));
+  window.print();
+}
+
+// ============================================================================
+// DATE UTILITIES, PRESETS & CALENDAR PICKER
+// ============================================================================
+function pad2(n){ return String(n).padStart(2, '0'); }
+function toIsoDate(d){ return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+
+function getPreviousMonthRange(ref = new Date()){
+  const y = ref.getFullYear();
+  const m = ref.getMonth(); // 0-indexed (Oct is 9)
+  // First day of previous month
+  const start = new Date(y, m - 1, 1);
+  // Last day of previous month (day 0 of current month)
+  const end = new Date(y, m, 0);
+  return { start: toIsoDate(start), end: toIsoDate(end) };
+}
+
+function getPreviousBimesterRange(ref = new Date()){
+  const y = ref.getFullYear();
+  const m = ref.getMonth();
+  const start = new Date(y, m - 2, 1);
+  const end = new Date(y, m, 0);
+  return { start: toIsoDate(start), end: toIsoDate(end) };
+}
+
+function getPreviousQuarterRange(ref = new Date()){
+  const y = ref.getFullYear();
+  const m = ref.getMonth();
+  const start = new Date(y, m - 3, 1);
+  const end = new Date(y, m, 0);
+  return { start: toIsoDate(start), end: toIsoDate(end) };
+}
+
+function getLast12MonthsRange(ref = new Date()){
+  const y = ref.getFullYear();
+  const m = ref.getMonth();
+  const start = new Date(y - 1, m, 1);
+  const end = new Date(y, m, 0);
+  return { start: toIsoDate(start), end: toIsoDate(end) };
+}
+
+function openDatePicker(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(typeof el.showPicker === 'function'){
+    try { el.showPicker(); } catch(err) { el.focus(); }
+  } else {
+    el.focus();
+  }
+}
+
+function applyPresetPeriod(type){
+  let range;
+  if(type === 'prevMonth') range = getPreviousMonthRange();
+  else if(type === 'prevBimester') range = getPreviousBimesterRange();
+  else if(type === 'prevQuarter') range = getPreviousQuarterRange();
+  else if(type === 'last12Months') range = getLast12MonthsRange();
+
+  if(range){
+    const s = document.getElementById('periodStart');
+    const e = document.getElementById('periodEnd');
+    if(s) s.value = range.start;
+    if(e) e.value = range.end;
+    updatePreview();
+  }
+
+  ['pillPeriodPrevMonth', 'pillPeriodPrevBimester', 'pillPeriodPrevQuarter', 'pillPeriodLast12'].forEach(id => {
+    document.getElementById(id)?.classList.remove('active');
+  });
+  if(type === 'prevMonth') document.getElementById('pillPeriodPrevMonth')?.classList.add('active');
+  if(type === 'prevBimester') document.getElementById('pillPeriodPrevBimester')?.classList.add('active');
+  if(type === 'prevQuarter') document.getElementById('pillPeriodPrevQuarter')?.classList.add('active');
+  if(type === 'last12Months') document.getElementById('pillPeriodLast12')?.classList.add('active');
+
+  showToast(`📅 Periodo impostato: ${range.start} → ${range.end}`, 'info');
+}
+
+function applyPresetBill(type){
+  let range;
+  if(type === 'prevBimester') range = getPreviousBimesterRange();
+  else if(type === 'prevMonth') range = getPreviousMonthRange();
+  else if(type === 'prevQuarter') range = getPreviousQuarterRange();
+
+  if(range){
+    const s = document.getElementById('ultimoDal');
+    const e = document.getElementById('ultimoAl');
+    if(s) s.value = range.start;
+    if(e) e.value = range.end;
+    refreshEstimate();
+    updatePreview();
+  }
+
+  ['pillBillPrevBimester', 'pillBillPrevMonth', 'pillBillPrevQuarter'].forEach(id => {
+    document.getElementById(id)?.classList.remove('active');
+  });
+  if(type === 'prevBimester') document.getElementById('pillBillPrevBimester')?.classList.add('active');
+  if(type === 'prevMonth') document.getElementById('pillBillPrevMonth')?.classList.add('active');
+  if(type === 'prevQuarter') document.getElementById('pillBillPrevQuarter')?.classList.add('active');
+
+  showToast(`📅 Date fattura impostate: ${range.start} → ${range.end}`, 'info');
+}
+
+// ============================================================================
+// USER JOURNEY, TOAST NOTIFICATION & ACCURACY VALIDATION
+// ============================================================================
+let toastTimer = null;
+function showToast(message, type = 'info'){
+  let toast = document.getElementById('miraToast');
+  if(!toast){
+    toast = document.createElement('div');
+    toast.id = 'miraToast';
+    toast.className = 'mira-toast';
+    document.body.appendChild(toast);
+  }
+  toast.className = `mira-toast ${type} show`;
+  const icon = type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️';
+  toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 4200);
+}
+
+function handleDiscoverClick(){
+  const btn = document.getElementById('discover');
+  const btnText = document.getElementById('discoverBtnText');
+  const err = document.getElementById('inputError');
+  if(err) err.textContent = '';
+  
+  // Clear any active field error highlights
+  document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+
+  // 1. Validate Supplier
+  const supplier = document.getElementById('fornitoreAttuale');
+  if(!supplier || !supplier.value){
+    if(supplier){
+      supplier.classList.add('field-error');
+      supplier.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      supplier.focus();
+    }
+    if(err) err.innerHTML = '⚠️ <b>Fornitore Attuale Mancante:</b> Seleziona l\'operatore attuale del cliente (Step 1).';
+    showToast('Seleziona il fornitore attuale nello Step 1', 'error');
+    return;
+  }
+
+  // 2. Validate kWh Consumption
+  const kwh = Number(document.getElementById('kwh')?.value || 0);
+  if(!(kwh > 0)){
+    const kwhEl = document.getElementById('kwh');
+    if(kwhEl){
+      kwhEl.classList.add('field-error');
+      kwhEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      kwhEl.focus();
+    }
+    if(err) err.innerHTML = '⚠️ <b>Consumo kWh Mancante:</b> Inserisci i kWh consumati dal cliente (Step 2).';
+    showToast('Inserisci i kWh consumati nello Step 2', 'error');
+    return;
+  }
+
+  // 3. Validate Period Dates if period mode
+  const cMode = document.querySelector('input[name="consumptionMode"]:checked')?.value || 'annual';
+  if(cMode === 'period'){
+    const ps = document.getElementById('periodStart')?.value;
+    const pe = document.getElementById('periodEnd')?.value;
+    if(!ps || !pe){
+      const target = !ps ? document.getElementById('periodStart') : document.getElementById('periodEnd');
+      if(target){
+        target.classList.add('field-error');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.focus();
+      }
+      if(err) err.innerHTML = '⚠️ <b>Date Periodo Mancanti:</b> Inserisci data inizio e fine del periodo di consumo (Step 2).';
+      showToast('Seleziona le date del periodo kWh', 'error');
+      return;
+    }
+  }
+
+  // 4. Validate Power
+  const potenza = get('potenza');
+  if(!(potenza > 0)){
+    const potEl = document.getElementById('potenza');
+    if(potEl){
+      potEl.classList.add('field-error');
+      potEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      potEl.focus();
+    }
+    if(err) err.innerHTML = '⚠️ <b>Potenza Contatore Mancante:</b> Seleziona la potenza impegnata (kW) (Step 2).';
+    showToast('Seleziona la potenza impegnata (kW)', 'error');
+    return;
+  }
+
+  // 5. Validate Spend (if known)
+  const noSpend = Boolean(document.getElementById('noAnnualSpend')?.checked);
+  if(!noSpend){
+    const spesaVal = Number(document.getElementById('spesa')?.value || 0);
+    if(!(spesaVal > 0)){
+      const spesaEl = document.getElementById('spesa');
+      if(spesaEl){
+        spesaEl.classList.add('field-error');
+        spesaEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        spesaEl.focus();
+      }
+      if(err) err.innerHTML = '⚠️ <b>Spesa Annua Mancante:</b> Inserisci la spesa annua in euro oppure seleziona "NO, NON LA CONOSCO" (Step 3).';
+      showToast('Inserisci la spesa annua o scegli "Non la conosco"', 'error');
+      return;
+    }
+  }
+
+  // Visual loading feedback on action button
+  if(btn) btn.disabled = true;
+  if(btnText) btnText.innerHTML = '⚡ Calcolo in corso su 35 offerte CTE...';
+
+  setTimeout(() => {
+    try {
+      discover();
+      // Scroll smoothly directly to results section!
+      const resultsEl = document.getElementById('resultsView');
+      if(resultsEl){
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      showToast('🎉 Confronto completato con successo!', 'success');
+    } catch(e) {
+      if(err) err.textContent = e.message;
+      showToast(e.message, 'error');
+    } finally {
+      if(btn) btn.disabled = false;
+      if(btnText) btnText.innerHTML = 'Scopri Risultato e Migliori Offerte &rarr;';
+    }
+  }, 180);
+}
+
+// Dynamically populate supplier dropdown from available offers
+function populateSuppliersDropdown(){
+  const sel = document.getElementById('fornitoreAttuale');
+  if(!sel) return;
+  const current = sel.value;
+  const names = [...new Set(OFFERS.map(o => o.operatore))].filter(Boolean).sort();
+  for(const name of names){
+    if(![...sel.options].some(x => x.value === name)){
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      sel.insertBefore(opt, sel.lastElementChild); // Insert before "ALTRO"
+    }
+  }
+  sel.value = current;
+}
+
+// Quick modal popup to browse all 35 CTE offers without leaving the sales screen
+function openListinoModal(){
+  renderModalListino(OFFERS);
+  openModal('listinoModal');
+}
+
+function filterModalListino(){
+  const search = (document.getElementById('modalSearch')?.value || '').toLowerCase().trim();
+  const type = document.getElementById('modalType')?.value || '';
+  const filtered = OFFERS.filter(o => {
+    const matchSearch = !search || o.operatore.toLowerCase().includes(search) || o.nome.toLowerCase().includes(search);
+    const matchType = !type || o.tipo === type;
+    return matchSearch && matchType;
+  });
+  renderModalListino(filtered);
+}
+
+function renderModalListino(list){
+  const tbody = document.getElementById('modalListinoRows');
+  const count = document.getElementById('modalListinoCount');
+  if(count) count.textContent = list.length;
+  if(!tbody) return;
+  if(!list.length){
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:18px;">Nessuna offerta trovata.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(o => {
+    const priceText = o.tipo === 'FLAT' 
+      ? (euro(o.flat || 0) + '/mese (soglia ' + (o.soglia || 0) + ' kWh)') 
+      : (o.tipo === 'BIORARIA' ? `F1: ${o.prezzo || 0} € / F23: ${o.f23 || 0} €` : (o.prezzo != null ? (o.prezzo + ' €/kWh') : '—'));
+    return `
+      <tr>
+        <td><b>${escape(o.operatore)}</b><br/><span style="font-size:12px; color:var(--text-secondary);">${escape(o.nome)}</span></td>
+        <td><span class="tag">${escape(o.tipo)}</span></td>
+        <td><b>${priceText}</b></td>
+        <td>${o.pcv != null ? euro(o.pcv) : '—'}</td>
+        <td style="font-size:12px;">${escape(o.note ? o.note.slice(0, 50) + '...' : '—')}</td>
+        <td><span class="tag ${o.stato === 'CTE DISPONIBILE' ? 'good' : o.stato === 'SCADUTA' ? 'bad' : 'warning'}">${escape(o.stato)}</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function refreshIndicators(){
+  const pun = document.getElementById('punDisplay'), power = document.getElementById('powerDisplay');
+  if(!pun) return;
+  pun.textContent = Number(get('pun')).toFixed(6) + ' €/kWh';
+  power.textContent = euro(get('retep')) + '/kW/anno';
+  const meta = document.getElementById('punMeta');
+  if(meta) meta.textContent = document.getElementById('riferimento')?.value || 'Mese non indicato';
+}
+
+// Theme toggle
+function toggleTheme(){
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('bisped-mira-theme', next);
+  updateThemeButton(next);
+}
+
+function updateThemeButton(theme){
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if(theme === 'dark'){
+    if(icon) icon.textContent = '☀️';
+    if(label) label.textContent = 'Modalità Chiara';
+  } else {
+    if(icon) icon.textContent = '🌙';
+    if(label) label.textContent = 'Modalità Scura';
+  }
+}
+
+// Modals
+function openModal(id){
+  const el = document.getElementById(id);
+  if(el) el.classList.add('open');
+}
+
+function closeModal(id){
+  const el = document.getElementById(id);
+  if(el) el.classList.remove('open');
+}
+
+function closeModalOnBackdrop(e, id){
+  if(e.target.id === id) closeModal(id);
+}
+
+// Cookies
+function acceptCookies(){
+  localStorage.setItem('bisped-cookie-consent', 'accepted');
+  const banner = document.getElementById('cookieBanner');
+  if(banner) banner.style.display = 'none';
+}
+
+// Server Sync
+async function syncWithServer(force = false){
+  const badge = document.getElementById('syncStatus');
+  if(badge) badge.textContent = 'Sincronizzazione in corso...';
+  try {
+    const res = await fetch(force ? '/api/market-data/refresh' : '/api/market-data', {
+      method: force ? 'POST' : 'GET'
+    });
+    if(res.ok){
+      const data = await res.json();
+      const payload = data.data || data;
+      
+      if(payload.parameters){
+        for(const [k, v] of Object.entries(payload.parameters)){
+          const el = document.getElementById(k);
+          if(el) el.value = v;
+        }
+      }
+      if(payload.referenceMonth){
+        const el = document.getElementById('riferimento');
+        if(el) el.value = payload.referenceMonth;
+      }
+      refreshIndicators();
+      if(badge) badge.textContent = 'Dati GME/ARERA sincronizzati (' + (payload.referenceMonth || 'Ufficiale') + ')';
+    }
+  } catch(e) {
+    console.warn('Sync parameters fallback:', e);
+    if(badge) badge.textContent = 'Parametri ufficiali attivi';
+    refreshIndicators();
+  }
+
+  // Load offers from server if available, merge with BASE_OFFERS
+  try {
+    const oRes = await fetch('/api/offers');
+    if(oRes.ok){
+      const serverOffers = await oRes.json();
+      if(Array.isArray(serverOffers) && serverOffers.length > 0){
+        OFFERS = serverOffers;
+        populateSuppliersDropdown();
+        renderModalListino(OFFERS);
+      }
+    }
+  } catch(e){
+    console.warn('Offers sync fallback:', e);
+  }
+}
+
+// INITIALIZATION
+document.addEventListener('DOMContentLoaded', () => {
+  // Theme init
+  const savedTheme = localStorage.getItem('bisped-mira-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeButton(savedTheme);
+
+  // Cookie banner check
+  if(!localStorage.getItem('bisped-cookie-consent')){
+    const banner = document.getElementById('cookieBanner');
+    if(banner) banner.style.display = 'block';
+  }
+
+  // Populate operators dropdown
+  populateSuppliersDropdown();
+
+  // Spend toggle init
+  toggleNoAnnualSpend();
+  refreshIndicators();
+
+  // Input listeners
+  document.getElementById('fornitoreAttuale')?.addEventListener('change', e => {
+    e.target.classList.remove('invalid');
+    document.getElementById('inputError').textContent = '';
+  });
+
+  document.getElementById('potenza')?.addEventListener('change', updatePreview);
+  
+  document.getElementById('kwh')?.addEventListener('input', () => {
+    let k = get('kwh');
+    if(k > 0){
+      const f1El = document.getElementById('f1');
+      if(f1El) f1El.max = k;
+    }
+    updatePreview();
+  });
+
+  for(const id of ['spesa', 'ultimoKwh', 'ultimoEuro', 'ultimoDal', 'ultimoAl', 'stimaFissoMensile', 'periodStart', 'periodEnd']){
+    document.getElementById(id)?.addEventListener('input', () => {
+      refreshEstimate();
+      updatePreview();
+    });
+  }
+
+  for(const id of ['pun', 'retep', 'riferimento']){
+    document.getElementById(id)?.addEventListener('input', refreshIndicators);
+  }
+
+  // Set smart default dates (previous month for period, previous bimester for bill)
+  const prevMonth = getPreviousMonthRange();
+  const ps = document.getElementById('periodStart');
+  const pe = document.getElementById('periodEnd');
+  if(ps && !ps.value) ps.value = prevMonth.start;
+  if(pe && !pe.value) pe.value = prevMonth.end;
+
+  const prevBim = getPreviousBimesterRange();
+  const ud = document.getElementById('ultimoDal');
+  const ua = document.getElementById('ultimoAl');
+  if(ud && !ud.value) ud.value = prevBim.start;
+  if(ua && !ua.value) ua.value = prevBim.end;
+
+  // Trigger background server sync
+  syncWithServer(false);
+});
+</script>
+<div id="miraToast" class="mira-toast" role="alert"></div>
+</body>
+</html>

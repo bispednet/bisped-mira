@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Documentazione &amp; Guide Operative &bull; Bisp&amp;d MIRA</title>
+  
+  <meta name="description" content="Manuale per i consulenti di vendita al banco Bisp&d, spiegazione voci di fattura, formule di calcolo MIRA e specifiche tecniche."/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Barlow:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="/css/style.css?v=20261015"/>
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- TOP HEADER -->
+  <header class="top-nav-bar">
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="/" class="top-nav-link" style="font-weight:800; background:var(--bg-tertiary); border-color:var(--mira-emerald);">
+        &larr; Torna al Comparatore al Banco
+      </a>
+      <div class="sync-badge">
+        <span class="dot"></span>
+        <span>MIRA Docs Hub &bull; Aggiornato Ottobre 2026</span>
+      </div>
+    </div>
+
+    <div class="util-controls">
+      <a href="/admin" class="top-nav-link">
+        ⚙️ Area Responsabile
+      </a>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Modalità Chiara</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- DOCS HERO BANNER -->
+  <section class="mira-hero" style="padding:28px 32px; margin-bottom:28px;">
+    <div class="hero-top" style="margin-bottom:0;">
+      <div>
+        <div class="brand-eyebrow">BISP&amp;D PIOMBINO &bull; KNOWLEDGE BASE UFFICIALE</div>
+        <h1 style="font-size:28px; font-weight:900; margin-top:4px;">Guida Operativa &amp; Documentazione MIRA</h1>
+        <p style="font-size:14px; color:#7ea8ac; margin-top:6px; max-width:680px;">
+          Tutto ciò che il consulente e il responsabile del punto vendita devono sapere per condurre confronti energetici rigorosi, trasparenti e inattaccabili al banco.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCS MAIN TWO-COLUMN LAYOUT -->
+  <div class="docs-layout">
+    
+    <!-- STICKY SIDEBAR -->
+    <aside class="docs-sidebar">
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">GUIDA AL BANCO (COMMESSO)</div>
+        <a href="#quickstart" class="docs-nav-link active">⚡ Preventivo in 60 Secondi</a>
+        <a href="#reading-bill" class="docs-nav-link">📑 Come Leggere la Bolletta</a>
+        <a href="#fixed-vs-var" class="docs-nav-link">⚖️ Fisso vs Variabile (PUN)</a>
+        <a href="#deontology" class="docs-nav-link">🛡️ Regole Etiche Bisp&amp;d</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">APPROFONDIMENTI TARIFFARI</div>
+        <a href="#bill-breakdown" class="docs-nav-link">🔍 Spiegazione Voci di Spesa</a>
+        <a href="#rai-rule" class="docs-nav-link">📺 Canone RAI &amp; Imposte</a>
+        <a href="#arera-rules" class="docs-nav-link">🏛️ Componenti ARERA &amp; GME</a>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">SISTEMA &amp; IT (RESPONSABILI)</div>
+        <a href="#math-engine" class="docs-nav-link">🧮 Motore Algoritmico MIRA</a>
+        <a href="#ingest-docs" class="docs-nav-link">🤖 Ingestion Engine Automatico</a>
+        <a href="#infrastructure" class="docs-nav-link">☁️ Cloudflare Tunnel &amp; Sicurezza</a>
+      </div>
+    </aside>
+
+    <!-- MAIN ARTICLE CONTENT -->
+    <section class="docs-main-content">
+      <article class="docs-article">
+
+        <!-- SECTION 1: QUICKSTART -->
+        <section id="quickstart">
+          <h1>⚡ Come Fare un Preventivo Perfetto in 60 Secondi</h1>
+          <p>
+            MIRA è progettato per essere uno strumento immediato ed ergonomico per il commesso del punto vendita Bisp&d.
+            Non serve essere ingegneri energetici: basta seguire questi tre semplici passi:
+          </p>
+
+          <div class="callout-box info">
+            <h3 style="margin-top:0;">Passo 1: Chiedi la Bolletta o il Consumo Annuo al Cliente</h3>
+            <p>
+              Chiedi al cliente la sua ultima bolletta cartacea o digitale. Se conosce già il consumo annuo in kWh (es. 2.700 kWh per una famiglia media), inseriscilo nel campo evidenziato in viola.
+              Se invece ha con sé solo l'ultima fattura bimestrale, apri la tendina <b>«Ricostruisci spesa dall'ultima bolletta»</b> e inserisci i kWh fatturati e l'importo totale. MIRA annualizzerà la spesa automaticamente!
+            </p>
+          </div>
+
+          <div class="callout-box">
+            <h3 style="margin-top:0;">Passo 2: Seleziona il Fornitore Attuale</h3>
+            <p>
+              Nel menu a tendina seleziona il gestore attuale del cliente (es. Enel, Plenitude, Edison, Hera, Servizio Elettrico Nazionale, ecc.).
+              MIRA escluderà in automatico lo stesso operatore dalle alternative per evitare di proporre un'offerta interna non attivabile.
+            </p>
+          </div>
+
+          <div class="callout-box">
+            <h3 style="margin-top:0;">Passo 3: Clicca «Scopri Risultato» e Stampa il Report A4</h3>
+            <p>
+              Clicca sul grande pulsante verde. MIRA calcolerà la spesa al centesimo su tutte le 35 offerte attive nel database, identificherà la migliore prima scelta e ti mostrerà il risparmio netto in euro e in percentuale.
+              Clicca su <b>«Stampa questo Report»</b> per consegnare al cliente una scheda professionale formato A4 marchiata <b>bisp&amp;d s.r.l.</b> con tutti i dettagli e la validità garantita.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 2: READING THE BILL -->
+        <section id="reading-bill" style="margin-top:40px;">
+          <h2>📑 Come Leggere la Bolletta Elettrica del Cliente</h2>
+          <p>
+            Tutte le bollette 2.0 dei gestori italiani (in conformità con la delibera ARERA 501/2014) contengono le stesse informazioni fondamentali, ma spesso sono posizionate in angoli diversi per confondere l'utente. Ecco dove trovarle:
+          </p>
+
+          <ul>
+            <li>
+              <b>Potenza Impegnata (kW):</b> Si trova nel riquadro «Dati di Fornitura». Nella stragrande maggioranza delle case è pari a <b>3 kW</b> (o 4.5 kW / 6 kW per case con piastre a induzione o pompe di calore).
+            </li>
+            <li>
+              <b>Consumo Annuo Fatturato (kWh):</b> Spesso si trova nella seconda pagina o nei grafici storici. È il dato più affidabile da inserire.
+            </li>
+            <li>
+              <b>Ripartizione Fasce F1, F2, F3:</b> 
+              <ul>
+                <li><b>F1:</b> Ore di punta (Lun-Ven 8:00 - 19:00).</li>
+                <li><b>F2:</b> Ore intermedie (Lun-Ven 7:00-8:00 e 19:00-23:00, Sabato 7:00-23:00).</li>
+                <li><b>F3:</b> Ore vuote (Notti, Domeniche e giorni festivi).</li>
+              </ul>
+              Se il cliente non conosce la ripartizione, lascia il campo F1 vuoto: MIRA applicherà la ponderazione media nazionale (1/3 in F1 e 2/3 in F2-F3).
+            </li>
+            <li>
+              <b>Importo Totale senza Canone RAI:</b> Se il cliente ti mostra il totale bolletta, ricordati di sottrarre l'eventuale Canone RAI presente (9 € a bimestre nei primi 10 mesi dell'anno).
+            </li>
+          </ul>
+        </section>
+
+        <!-- SECTION 3: FIXED VS VARIABLE -->
+        <section id="fixed-vs-var" style="margin-top:40px;">
+          <h2>⚖️ Prezzo Fisso vs Variabile (PUN Index): Come Spiegarlo</h2>
+          <p>
+            Al banco la domanda più comune del cliente è: <i>«Mi conviene bloccare il prezzo o fare un'offerta a prezzo variabile?»</i>.
+            Ecco la risposta chiara e rassicurante da dare:
+          </p>
+          <ul>
+            <li>
+              <b>Offerta a Prezzo Fisso (Protezione &amp; Serenità):</b> Il prezzo della materia prima (€/kWh) resta bloccato per 12 o 24 mesi. Il cliente è al 100% immune da rincari dovuti a crisi geopolitiche o impennate invernali del gas. Ideale per famiglie con budget mensile rigido.
+            </li>
+            <li>
+              <b>Offerta a Prezzo Variabile / PUN (Flessibilità &amp; Mercato):</b> Il prezzo segue l'indice del PUN (Prezzo Unico Nazionale) della borsa elettrica italiana GME, più un piccolo spread commerciale del fornitore. Se il mercato scende, il cliente risparmia subito senza dover cambiare contratto.
+            </li>
+          </ul>
+        </section>
+
+        <!-- SECTION 4: DEONTOLOGY -->
+        <section id="deontology" style="margin-top:40px;">
+          <h2>🛡️ Regole Deontologiche Bisp&amp;d per il Consulente</h2>
+          <div class="callout-box alert">
+            <b>🔴 AVVERTENZA FONDAMENTALE AL BANCO</b>
+            <p style="margin-top:8px;">
+              Il valore del punto vendita Bisp&d si fonda sulla <b>fiducia</b> e sulla <b>trasparenza</b> con i cittadini e le imprese del territorio.
+              Non siamo un call center aggressivo: il nostro compito non è far sottoscrivere qualsiasi contratto a ogni costo, ma guidare il cliente verso la scelta migliore con calcoli matematicamente verificabili.
+            </p>
+          </div>
+          <ol>
+            <li><b>Non inventare consumi storici:</b> Se il cliente non ha consumi certi, dichiara sempre che il confronto è una stima standardizzata.</li>
+            <li><b>Canone RAI sempre neutrale:</b> Il canone TV è un'imposta erariale dello Stato (90 €/anno). MIRA lo calcola in modo speculare su entrambi i lati del confronto per evitare di gonfiare artificiosamente il risparmio.</li>
+            <li><b>Verifica le offerte condizionate:</b> Se un'offerta richiede la convergenza fibra o SIM telefonica (es. Fastweb o WindTre), verifica che il cliente abbia o intenda attivare tale requisito prima di finalizzare la proposta.</li>
+          </ol>
+        </section>
+
+        <!-- SECTION 5: BILL BREAKDOWN -->
+        <section id="bill-breakdown" style="margin-top:40px;">
+          <h2>🔍 Spiegazione Dettagliata delle Voci in Bolletta</h2>
+          <p>
+            La bolletta dell'energia elettrica si compone di 4 macro-voci definite dall'Autorità ARERA:
+          </p>
+          <ul>
+            <li>
+              <b>1. Spesa per la Materia Energia:</b> È l'unica voce su cui i fornitori del mercato libero possono farsi concorrenza. Si suddivide in <i>Quota Fissa di Commercializzazione (PCV)</i> espressa in €/anno e <i>Quota Energia</i> (€/kWh).
+            </li>
+            <li>
+              <b>2. Spesa per il Trasporto e Gestione Contatore:</b> Stabilita da ARERA uguale per tutti i fornitori. Include quota fissa (€/anno), quota potenza (€/kW/anno, proporzionale alla potenza contrattuale) e quota energia (€/kWh).
+            </li>
+            <li>
+              <b>3. Spesa per Oneri Generali di Sistema:</b> Fissata per legge (componenti ASOS per incentivi rinnovabili e ARIM per altri oneri). Per i non residenti è prevista anche una quota fissa aggiuntiva.
+            </li>
+            <li>
+              <b>4. Imposte (Accisa ed IVA):</b> L'accisa erariale è pari a 0,0227 €/kWh (con esenzione per i primi 150 kWh/mese per i residenti fino a 3 kW). L'IVA è al 10% per usi domestici.
+            </li>
+          </ul>
+        </section>
+
+        <!-- SECTION 6: MATH ENGINE -->
+        <section id="math-engine" style="margin-top:40px;">
+          <h2>🧮 Motore Algoritmico MIRA: Formule Matematiche</h2>
+          <p>
+            Tutti i calcoli eseguiti dall'applicativo rispettano rigorosamente la formula approvata da ARERA:
+          </p>
+          <pre style="background:var(--bg-tertiary); padding:16px; border-radius:var(--radius-md); font-family:monospace; font-size:13px; color:var(--text-primary); overflow-x:auto;">
+Spesa Totale Annua = 
+  (Prezzo_Energia &times; Consumo_kWh) + 
+  (Quota_PCV_Fornitore) + 
+  (CDISPD_Dispacciamento &times; Consumo_kWh) + 
+  (Rete_Fissa + Potenza_kW &times; Quota_Potenza + Rete_Variabile &times; Consumo_kWh) + 
+  (Oneri_Sistema &times; Consumo_kWh) + 
+  (Accisa &times; Consumo_Soggetto) + 
+  IVA_10% + 
+  Canone_RAI_90€
+          </pre>
+        </section>
+
+        <!-- SECTION 7: INGESTION ENGINE -->
+        <section id="ingest-docs" style="margin-top:40px;">
+          <h2>🤖 Ingestion Engine Automatico &amp; Aggiornamenti</h2>
+          <p>
+            MIRA include un demone server che si esegue in background ogni 6 ore. Questo demone:
+          </p>
+          <ul>
+            <li>Scansiona tutte le 35 offerte nel database ed esamina le date di scadenza delle CTE. Se un'offerta ha superato la data limite, viene marcata come <code>SCADUTA</code> e rimossa dalle prime scelte consigliate.</li>
+            <li>Recupera gli indici ufficiali del PUN GME del mese e ricalcola le tariffe variabili in tempo reale.</li>
+            <li>I responsabili possono forzare la sincronizzazione immediata in qualunque momento dalla <a href="/admin" style="color:var(--mira-emerald); font-weight:700;">sezione Gestione CTE (/admin)</a>.</li>
+          </ul>
+        </section>
+
+        <!-- SECTION 8: INFRASTRUCTURE & TUNNEL -->
+        <section id="infrastructure" style="margin-top:40px;">
+          <h2>☁️ Architettura Cloudflare Tunnel &amp; Sicurezza</h2>
+          <p>
+            L'applicazione è protetta ed erogata tramite <b>Cloudflare Tunnel</b> con crittografia end-to-end TLS 1.3:
+          </p>
+          <ul>
+            <li><b>Dominio Ufficiale:</b> <code>https://mira.bisped.net</code></li>
+            <li><b>Certificato SSL:</b> Emesso da Let's Encrypt / Google Trust Services tramite Cloudflare Custom Hostname, con rotazione automatica.</li>
+            <li><b>Persistenza di Sistema:</b> Sia il servizio web Node.js (<code>bisped-mira.service</code>) che il tunnel (<code>mira-cloudflared.service</code>) sono abilitati come demoni systemd con <code>linger</code> attivo, garantendo l'avvio automatico e continuo anche dopo il riavvio della macchina.</li>
+          </ul>
+        </section>
+
+      </article>
+    </section>
+
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-legal">
+      <div>&copy; 2026 bisp&amp;d s.r.l. &bull; P.IVA IT0156025048 &bull; Piazza della Costituzione 68, Piombino (LI)</div>
+      <div>MIRA Docs Hub &bull; Documentazione Ufficiale Punto Vendita</div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// Theme toggle
+function toggleTheme(){
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('bisped-mira-theme', next);
+  updateThemeButton(next);
+}
+
+function updateThemeButton(theme){
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if(theme === 'dark'){
+    if(icon) icon.textContent = '☀️';
+    if(label) label.textContent = 'Modalità Chiara';
+  } else {
+    if(icon) icon.textContent = '🌙';
+    if(label) label.textContent = 'Modalità Scura';
+  }
+}
+
+// Active link highlighting on scroll
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('bisped-mira-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeButton(saved);
+
+  const links = document.querySelectorAll('.docs-nav-link');
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Area Riservata Responsabile &bull; Gestione CTE MIRA</title>
+  
+  <meta name="description" content="Pannello di amministrazione e gestione condizioni tecnico economiche (CTE) e parametri ARERA per i responsabili del punto vendita Bisp&d."/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Barlow:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="/css/style.css?v=20261015"/>
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- TOP HEADER -->
+  <header class="top-nav-bar">
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <a href="/" class="top-nav-link" style="font-weight:800; background:var(--bg-tertiary); border-color:var(--mira-emerald);">
+        &larr; Torna al Banco Vendita
+      </a>
+      <div class="sync-badge">
+        <span class="dot"></span>
+        <span id="syncBadgeStatus">Pannello Amministratore &bull; Server Operativo</span>
+      </div>
+    </div>
+
+    <div class="util-controls">
+      <a href="/docs" class="top-nav-link">
+        📚 Documentazione
+      </a>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Cambia tema">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Modalità Chiara</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ADMIN HERO -->
+  <section class="mira-hero" style="padding:28px 32px; margin-bottom:28px;">
+    <div class="hero-top" style="margin-bottom:0;">
+      <div>
+        <div class="brand-eyebrow">BISP&amp;D MIRA &bull; GESTIONE LISTINI &amp; BACKOFFICE</div>
+        <h1 style="font-size:28px; font-weight:900; margin-top:4px;">Pannello di Controllo Responsabile</h1>
+        <p style="font-size:14px; color:#7ea8ac; margin-top:6px; max-width:700px;">
+          Gestione centralizzata del catalogo CTE, controllo validità scadenze, aggiornamento parametri ARERA/GME e monitoraggio dell'Ingestion Engine automatico.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY STATS CARDS -->
+  <section class="admin-stats-grid">
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">Offerte nel Database</div>
+      <div class="admin-stat-num" id="statTotalOffers">0</div>
+      <span style="font-size:12px; color:var(--text-muted);">Catalogate a sistema</span>
+    </div>
+
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">CTE Attive &amp; Valide</div>
+      <div class="admin-stat-num" id="statActiveOffers" style="color:var(--mira-emerald);">0</div>
+      <span style="font-size:12px; color:var(--text-muted);">Proponibili al banco</span>
+    </div>
+
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">PUN GME Attuale</div>
+      <div class="admin-stat-num" id="statPun">0,2075 €</div>
+      <span style="font-size:12px; color:var(--text-muted);" id="statPunMonth">Settembre 2026</span>
+    </div>
+
+    <div class="admin-stat-card">
+      <div class="admin-stat-label">Stato Ingestion Engine</div>
+      <div class="admin-stat-num" style="font-size:20px; color:#10b981; display:flex; align-items:center; gap:8px;">
+        <span class="dot" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>
+        Attivo (Ogni 6h)
+      </div>
+      <span style="font-size:12px; color:var(--text-muted);" id="statLastIngest">Verificato di recente</span>
+    </div>
+  </section>
+
+  <!-- INGESTION ENGINE ACTIONS & LIVE TRIGGER -->
+  <section class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div>
+        <h2 style="margin-bottom:6px; font-size:18px;">⚡ Sincronizzazione Dati &amp; Ingestion Engine</h2>
+        <p class="note" style="margin:0;">
+          L'ingestion engine controlla le date di scadenza di tutte le offerte e ricalcola i prezzi PUN GME.
+        </p>
+      </div>
+      <button class="action-primary" style="width:auto; padding:12px 24px; font-size:15px;" onclick="runIngestNow()">
+        ⚡ Avvia Sincronizzazione Ora
+      </button>
+    </div>
+    <div id="ingestFeedback" style="font-size:13px; font-weight:700; color:var(--tone-green-text); margin-top:12px;"></div>
+  </section>
+
+  <!-- OFFER CATALOG SECTION -->
+  <section class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:18px;">
+      <div>
+        <h2 style="margin:0; font-size:20px;">Catalogo Ufficiale CTE (<span id="tableCount">0</span> Offerte)</h2>
+        <p class="note" style="margin-top:4px;">Tutte le offerte caricate nel server per la comparazione al banco.</p>
+      </div>
+
+      <div class="toolbar" style="margin:0;">
+        <button class="action-primary" style="width:auto; padding:10px 18px; font-size:14px;" onclick="newOffer()">
+          + Inserisci Nuova Offerta CTE
+        </button>
+        <button class="secondary" style="padding:10px 16px; font-size:14px;" onclick="exportBackup()">
+          ⬇ Esporta JSON
+        </button>
+        <label class="secondary" style="display:inline-block; padding:10px 16px; font-size:14px; border:1px solid var(--border-medium); border-radius:var(--radius-sm); cursor:pointer;">
+          ⬆ Importa JSON
+          <input accept=".json,application/json" id="backupInput" onchange="importBackup(event)" style="display:none" type="file"/>
+        </label>
+      </div>
+    </div>
+
+    <!-- FILTER & SEARCH BAR -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label style="margin:0; font-size:13px;">Cerca:
+          <input type="text" id="filterSearch" placeholder="Fornitore, nome offerta..." style="width:220px; padding:8px 12px; margin-left:6px; display:inline-block;" oninput="filterTable()"/>
+        </label>
+
+        <label style="margin:0; font-size:13px;">Tipo:
+          <select id="filterType" style="width:140px; padding:8px 12px; margin-left:6px; display:inline-block;" onchange="filterTable()">
+            <option value="">Tutti i Tipi</option>
+            <option value="FISSO">Prezzo Fisso</option>
+            <option value="VARIABILE">Variabile (PUN)</option>
+            <option value="BIORARIA">Bioraria</option>
+            <option value="FLAT">Flat Mensile</option>
+          </select>
+        </label>
+
+        <label style="margin:0; font-size:13px;">Stato:
+          <select id="filterStatus" style="width:170px; padding:8px 12px; margin-left:6px; display:inline-block;" onchange="filterTable()">
+            <option value="">Tutti gli Stati</option>
+            <option value="CTE DISPONIBILE">Solo Attive</option>
+            <option value="SCADUTA">Scadute</option>
+            <option value="CONDIZIONATA">Condizionate</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="font-size:13px; color:var(--text-muted);">
+        Mostrando <b id="filteredCount">0</b> di <span id="totalFilterCount">0</span>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Fornitore / Nome Offerta</th>
+            <th>Tipologia</th>
+            <th>Prezzo Materia Energia</th>
+            <th>PCV (€/anno)</th>
+            <th>Spread / Formula</th>
+            <th>Scadenza CTE</th>
+            <th>Stato</th>
+            <th>Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="catalogTableBody">
+          <tr><td colspan="8" style="text-align:center; padding:24px;">Caricamento offerte dal server...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- OFFER EDITOR MODAL / FORM -->
+    <div id="offerEditor" style="display:none; margin-top:28px; padding:24px; border:2px solid var(--mira-emerald); border-radius:var(--radius-lg); background:var(--bg-secondary); box-shadow:var(--shadow-md);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="editorTitle" style="font-size:20px; color:var(--text-primary);">Modifica Offerta CTE</h3>
+        <button class="secondary" style="padding:6px 12px; font-size:13px;" onclick="cancelEdit()">&times; Chiudi</button>
+      </div>
+
+      <div class="fields" id="editFields">
+        <label>Operatore / Fornitore *<input id="e_operatore" placeholder="Es. ENEL, EDISON, HERA, PLENITUDE" required/></label>
+        <label>Nome Commerciale Offerta *<input id="e_nome" placeholder="Es. FIX SMART LUCE CASA" required/></label>
+        <label>Tipo Tariffa *
+          <select id="e_tipo">
+            <option value="FISSO">FISSO (Prezzo bloccato)</option>
+            <option value="VARIABILE">VARIABILE (PUN + Spread)</option>
+            <option value="BIORARIA">BIORARIA (F1 e F23 separati)</option>
+            <option value="SCAGLIONI">SCAGLIONI (Soglie di consumo)</option>
+            <option value="FLAT">FLAT (Canone mensile tutto incluso)</option>
+          </select>
+        </label>
+        <label>Stato CTE *
+          <select id="e_stato">
+            <option value="CTE DISPONIBILE">CTE DISPONIBILE (Attiva e Proponibile)</option>
+            <option value="CONDIZIONATA">CONDIZIONATA (Requisiti speciali)</option>
+            <option value="DATI PARZIALI">DATI PARZIALI</option>
+            <option value="SCADUTA">SCADUTA</option>
+          </select>
+        </label>
+        <label>Prezzo F0 / Monorario (€/kWh)<input id="e_prezzo" min="0" step="0.000001" type="number" placeholder="Es. 0.119000"/></label>
+        <label>Prezzo F23 Bioraria (€/kWh)<input id="e_f23" min="0" step="0.000001" type="number" placeholder="Es. 0.108000"/></label>
+        <label>Quota Fissa Commercializzazione PCV (€/anno)<input id="e_pcv" min="0" step="0.01" type="number" placeholder="Es. 120.00"/></label>
+        <label>Spread per Variabili (€/kWh)<input id="e_spread" step="0.000001" type="number" value="0" placeholder="Es. 0.018000"/></label>
+        <label>Coefficiente PUN (1 o 1.1 per perdite)<input id="e_coeff" min="0" step="0.0001" type="number" value="1"/></label>
+        <label>Soglia Consumo Flat (kWh/anno)<input id="e_soglia" min="0" step="1" type="number" placeholder="Es. 2500"/></label>
+        <label>Canone Mensile Flat (€/mese)<input id="e_flat" min="0" step="0.01" type="number" placeholder="Es. 65.00"/></label>
+        <label>Bonus Nominale Una-Tantum (€)<input id="e_bonus" min="0" step="0.01" type="number" value="0"/></label>
+        <label>Data di Scadenza Adesioni<input id="e_scadenza" type="date"/></label>
+        <label>Codice Identificativo CTE<input id="e_codice" placeholder="Es. 000123ELV012"/></label>
+        <label>Nome File / Fonte CTE<input id="e_fonte" placeholder="Es. CTE_Edison_Dynamic_Sett26.pdf"/></label>
+        <label>Dispacciamento CDISPD
+          <select id="e_disp">
+            <option value="si">Sì, applicare CDISPD ARERA (consigliato)</option>
+            <option value="no">No, già compreso nel prezzo</option>
+          </select>
+        </label>
+      </div>
+
+      <label style="display:block; margin:16px 0 8px;">
+        Condizioni Particolari, Sconti e Note Tecniche per il Commesso *
+        <textarea id="e_note" placeholder="Dettaglia eventuali bonus, condizioni di pagamento con RID, sconti applicati..." rows="3"></textarea>
+      </label>
+
+      <div class="toolbar" style="margin-top:18px;">
+        <button class="action-primary" style="width:auto; padding:12px 24px;" onclick="saveOffer()">
+          💾 Salva Offerta nel Database Centrale
+        </button>
+        <button class="secondary" onclick="cancelEdit()">Annulla</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET PARAMETERS MANAGEMENT -->
+  <section class="panel">
+    <h2>🏛️ Parametri Ufficiali ARERA &amp; PUN GME</h2>
+    <p class="note">
+      Questi valori governano tutti i calcoli di trasporto, oneri di sistema, dispacciamento e accise sul server.
+    </p>
+
+    <div class="fields" style="margin-top:16px;">
+      <label>Mese di Riferimento<input id="m_ref" placeholder="Es. Settembre 2026"/></label>
+      <label>PUN Medio GME (€/kWh)<input id="p_pun" step="0.000001" type="number"/></label>
+      <label>CDISPD Dispacciamento (€/kWh)<input id="p_disp" step="0.000001" type="number"/></label>
+      <label>Quota Potenza Rete (€/kW/anno)<input id="p_retep" step="0.0001" type="number"/></label>
+      <label>Rete Fissa (€/anno)<input id="p_retef" step="0.01" type="number"/></label>
+      <label>Rete Variabile (€/kWh)<input id="p_rete" step="0.00001" type="number"/></label>
+      <label>Oneri ASOS (€/kWh)<input id="p_asos" step="0.000001" type="number"/></label>
+      <label>Oneri ARIM (€/kWh)<input id="p_arim" step="0.000001" type="number"/></label>
+      <label>Accisa Domestica (€/kWh)<input id="p_accisa" step="0.0001" type="number"/></label>
+      <label>Canone RAI (€/anno)<input id="p_rai" type="number"/></label>
+    </div>
+
+    <div class="toolbar" style="margin-top:20px;">
+      <button class="action-primary" style="width:auto; padding:12px 24px;" onclick="saveParametersOnline()">
+        💾 Aggiorna Parametri sul Server
+      </button>
+      <button class="secondary" onclick="loadMarketData()">
+        🔄 Ricarica Dati dal Server
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-legal">
+      <div>&copy; 2026 bisp&amp;d s.r.l. &bull; Sede di Piombino &bull; P.IVA IT0156025048</div>
+      <div>MIRA Suite &bull; Gestione Backoffice &bull; Crittografia TLS 1.3</div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+let OFFERS = [];
+const euro = n => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n);
+const escape = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// THEME TOGGLE
+function toggleTheme(){
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('bisped-mira-theme', next);
+  updateThemeButton(next);
+}
+
+function updateThemeButton(theme){
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if(theme === 'dark'){
+    if(icon) icon.textContent = '☀️';
+    if(label) label.textContent = 'Modalità Chiara';
+  } else {
+    if(icon) icon.textContent = '🌙';
+    if(label) label.textContent = 'Modalità Scura';
+  }
+}
+
+// INGESTION TRIGGER
+async function runIngestNow(){
+  const fb = document.getElementById('ingestFeedback');
+  fb.textContent = 'Ingestion in corso: verifica scadenze e indici di mercato...';
+  try {
+    const res = await fetch('/api/offers/ingest', { method: 'POST' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    fb.textContent = '✅ Ingestion completata con successo alle ' + new Date().toLocaleTimeString('it-IT') + ': ' + data.activeOffers + ' offerte attive su ' + data.totalOffers + ' totali. PUN: ' + data.pun + ' €/kWh';
+    await loadOffers();
+    await loadMarketData();
+  } catch(e) {
+    fb.textContent = '❌ Errore durante l\'ingestion: ' + e.message;
+  }
+}
+
+// LOAD OFFERS
+async function loadOffers(){
+  try {
+    const res = await fetch('/api/offers');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    OFFERS = await res.json();
+    
+    const activeCount = OFFERS.filter(o => o.stato === 'CTE DISPONIBILE').length;
+    document.getElementById('statTotalOffers').textContent = OFFERS.length;
+    document.getElementById('statActiveOffers').textContent = activeCount;
+    document.getElementById('tableCount').textContent = OFFERS.length;
+    document.getElementById('totalFilterCount').textContent = OFFERS.length;
+    
+    renderCatalog(OFFERS);
+  } catch(e) {
+    document.getElementById('catalogTableBody').innerHTML = `<tr><td colspan="8" style="color:red; text-align:center;">Errore caricamento offerte: ${e.message}</td></tr>`;
+  }
+}
+
+// RENDER CATALOG
+function renderCatalog(offersList){
+  const tbody = document.getElementById('catalogTableBody');
+  document.getElementById('filteredCount').textContent = offersList.length;
+  
+  if(!offersList.length){
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px;">Nessuna offerta corrisponde ai filtri selezionati.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = offersList.map((o, idx) => {
+    // Find original index in OFFERS array
+    const realIndex = OFFERS.indexOf(o);
+    const isExpired = o.stato === 'SCADUTA';
+    const priceText = o.tipo === 'FLAT' 
+      ? (euro(o.flat||0) + '/mese (soglia ' + (o.soglia||0) + ' kWh)') 
+      : (o.tipo === 'BIORARIA' ? `F1: ${o.prezzo||0} € / F23: ${o.f23||0} €` : (o.prezzo != null ? (o.prezzo + ' €/kWh') : '—'));
+    
+    const spreadText = o.tipo === 'VARIABILE' ? `PUN &times; ${o.coeff||1} + ${o.spread||0} €` : '—';
+
+    return `
+      <tr style="${isExpired ? 'opacity:0.65;' : ''}">
+        <td><b>${escape(o.operatore)}</b><br/><span style="font-size:13px; color:var(--text-secondary);">${escape(o.nome)}</span></td>
+        <td><span class="tag">${escape(o.tipo)}</span></td>
+        <td><b>${priceText}</b></td>
+        <td>${o.pcv != null ? euro(o.pcv) : '—'}</td>
+        <td style="font-size:13px;">${spreadText}</td>
+        <td>${escape(o.scadenza || 'Illimitata')}</td>
+        <td><span class="tag ${o.stato === 'CTE DISPONIBILE' ? 'good' : isExpired ? 'bad' : 'warning'}">${escape(o.stato)}</span></td>
+        <td>
+          <button class="secondary" style="padding:6px 12px; font-size:12px;" onclick="editOffer(${realIndex})">Modifica</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// FILTER TABLE
+function filterTable(){
+  const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+  const type = document.getElementById('filterType').value;
+  const status = document.getElementById('filterStatus').value;
+
+  const filtered = OFFERS.filter(o => {
+    const matchSearch = !search || o.operatore.toLowerCase().includes(search) || o.nome.toLowerCase().includes(search) || (o.codice && o.codice.toLowerCase().includes(search));
+    const matchType = !type || o.tipo === type;
+    const matchStatus = !status || o.stato === status;
+    return matchSearch && matchType && matchStatus;
+  });
+
+  renderCatalog(filtered);
+}
+
+// EDIT & NEW OFFER
+let editIndex = -1;
+
+function newOffer(){
+  editIndex = -1;
+  document.getElementById('editorTitle').textContent = 'Nuova Offerta CTE';
+  for(const k of ['operatore','nome','prezzo','f23','pcv','spread','soglia','flat','bonus','scadenza','codice','fonte','note']){
+    const el = document.getElementById('e_'+k);
+    if(el) el.value = '';
+  }
+  document.getElementById('e_coeff').value = '1';
+  document.getElementById('offerEditor').style.display = 'block';
+  document.getElementById('offerEditor').scrollIntoView({ behavior: 'smooth' });
+}
+
+function editOffer(i){
+  editIndex = i;
+  const o = OFFERS[i];
+  document.getElementById('editorTitle').textContent = 'Modifica Offerta: ' + o.operatore + ' ' + o.nome;
+  for(const k of ['operatore','nome','tipo','stato','prezzo','f23','pcv','coeff','spread','soglia','flat','bonus','scadenza','codice','fonte','note']){
+    const el = document.getElementById('e_'+k);
+    if(el) el.value = o[k] ?? '';
+  }
+  document.getElementById('e_disp').value = (o.disp === false) ? 'no' : 'si';
+  document.getElementById('offerEditor').style.display = 'block';
+  document.getElementById('offerEditor').scrollIntoView({ behavior: 'smooth' });
+}
+
+function cancelEdit(){
+  document.getElementById('offerEditor').style.display = 'none';
+}
+
+async function saveOffer(){
+  const v = k => document.getElementById('e_'+k).value.trim();
+  const num = k => v(k) === '' ? null : Number(v(k));
+
+  const o = {
+    operatore: v('operatore').toUpperCase(),
+    nome: v('nome'),
+    tipo: v('tipo'),
+    stato: v('stato'),
+    prezzo: num('prezzo'),
+    f23: num('f23'),
+    pcv: num('pcv'),
+    coeff: num('coeff') || 1,
+    spread: num('spread') || 0,
+    soglia: num('soglia'),
+    flat: num('flat'),
+    bonus: num('bonus') || 0,
+    scadenza: v('scadenza'),
+    codice: v('codice'),
+    fonte: v('fonte'),
+    note: v('note'),
+    disp: document.getElementById('e_disp').value === 'si'
+  };
+
+  if(!o.operatore || !o.nome){
+    alert('Compila i campi obbligatori Fornitore e Nome.');
+    return;
+  }
+
+  if(editIndex < 0){
+    OFFERS.unshift(o);
+  } else {
+    OFFERS[editIndex] = o;
+  }
+
+  try {
+    const res = await fetch('/api/offers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(OFFERS)
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    alert('Offerta salvata con successo nel database centrale!');
+    cancelEdit();
+    loadOffers();
+  } catch(e) {
+    alert('Errore salvataggio: ' + e.message);
+  }
+}
+
+// BACKUP & RESTORE
+function exportBackup(){
+  const blob = new Blob([JSON.stringify({ OFFERS }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bisped_mira_offerte_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+function importBackup(e){
+  const file = e.target.files?.[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      const list = Array.isArray(data.OFFERS) ? data.OFFERS : (Array.isArray(data) ? data : null);
+      if(!list) throw new Error('Struttura JSON non valida');
+      
+      const res = await fetch('/api/offers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(list)
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      alert('Importate ' + list.length + ' offerte nel database con successo!');
+      loadOffers();
+    } catch(err){
+      alert('Errore import: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// MARKET DATA
+async function loadMarketData(){
+  try {
+    const res = await fetch('/api/market-data');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const p = data.parameters || {};
+
+    document.getElementById('m_ref').value = data.referenceMonth || 'Settembre 2026';
+    document.getElementById('statPunMonth').textContent = data.referenceMonth || 'Settembre 2026';
+    
+    if(p.pun) {
+      document.getElementById('p_pun').value = p.pun;
+      document.getElementById('statPun').textContent = Number(p.pun).toFixed(4) + ' €';
+    }
+    if(p.disp) document.getElementById('p_disp').value = p.disp;
+    if(p.retep) document.getElementById('p_retep').value = p.retep;
+    if(p.retef) document.getElementById('p_retef').value = p.retef;
+    if(p.rete) document.getElementById('p_rete').value = p.rete;
+    if(p.asos) document.getElementById('p_asos').value = p.asos;
+    if(p.arim) document.getElementById('p_arim').value = p.arim;
+    if(p.accisa) document.getElementById('p_accisa').value = p.accisa;
+    if(p.rai) document.getElementById('p_rai').value = p.rai;
+
+    if(data.lastIngest){
+      document.getElementById('statLastIngest').textContent = 'Ultimo check: ' + new Date(data.lastIngest).toLocaleString('it-IT');
+    }
+  } catch(e) {
+    console.warn('Errore market data:', e);
+  }
+}
+
+async function saveParametersOnline(){
+  const params = {};
+  for(const [elemId, key] of [
+    ['p_pun','pun'], ['p_disp','disp'], ['p_retep','retep'], ['p_retef','retef'],
+    ['p_rete','rete'], ['p_asos','asos'], ['p_arim','arim'], ['p_accisa','accisa'], ['p_rai','rai']
+  ]){
+    const el = document.getElementById(elemId);
+    if(el && el.value !== '') params[key] = Number(el.value);
+  }
+
+  const payload = {
+    referenceMonth: document.getElementById('m_ref').value,
+    parameters: params,
+    updatedAt: new Date().toISOString()
+  };
+
+  try {
+    const res = await fetch('/api/market-data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    alert('Parametri salvati con successo nel database centrale!');
+    loadMarketData();
+  } catch(e) {
+    alert('Errore salvataggio parametri: ' + e.message);
+  }
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('bisped-mira-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeButton(saved);
+
+  loadOffers();
+  loadMarketData();
+});
+</script>
+</body>
+</html>

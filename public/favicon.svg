@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="fav-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded box -->
+  <rect width="64" height="64" rx="16" fill="#041214"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#fav-grad)" stroke-width="1.5" opacity="0.6"/>
+  <!-- Viewfinder corners -->
+  <path d="M12 20 V12 H20" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M52 20 V12 H44" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M12 44 V52 H20" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M52 44 V52 H44" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Outer camera aperture ring -->
+  <circle cx="32" cy="32" r="14" fill="#082327" stroke="url(#fav-grad)" stroke-width="3"/>
+  <!-- Inner glowing pupil -->
+  <circle cx="32" cy="32" r="6" fill="#10b981"/>
+  <!-- Lens reflection glare -->
+  <circle cx="35" cy="29" r="2.5" fill="#ffffff" opacity="0.9"/>
+</svg>

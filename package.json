@@ -1,0 +1,13 @@
+{
+  "name": "bisped-comparatore-luce",
+  "version": "4.12.0",
+  "description": "Bisp&d Comparatore Luce V4 - Server con sincronizzazione automatica PUN e parametri ARERA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["bisped", "energia", "comparatore", "pun", "arera"],
+  "author": "Bisp&d s.r.l.",
+  "license": "UNLICENSED",
+  "private": true
+}
